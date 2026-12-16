@@ -1,0 +1,12 @@
+{% with url_name=request.resolver_match.url_name %}
+<ul class="nav nav-pills mb-4 flex-wrap gap-1">
+  <li class="nav-item"><a class="nav-link {% if url_name == 'admin_home' %}active{% endif %}" href="{% url 'dashboard:admin_home' %}"><i class="bi bi-speedometer2"></i> Overview</a></li>
+  <li class="nav-item"><a class="nav-link {% if url_name == 'admin_users' %}active{% endif %}" href="{% url 'dashboard:admin_users' %}"><i class="bi bi-people"></i> Users</a></li>
+  <li class="nav-item"><a class="nav-link {% if 'communit' in url_name %}active{% endif %}" href="{% url 'dashboard:admin_communities' %}"><i class="bi bi-geo-alt"></i> Communities</a></li>
+  <li class="nav-item"><a class="nav-link {% if url_name == 'admin_items' %}active{% endif %}" href="{% url 'dashboard:admin_items' %}"><i class="bi bi-box-seam"></i> Listings</a></li>
+  <li class="nav-item"><a class="nav-link {% if url_name == 'admin_bookings' %}active{% endif %}" href="{% url 'dashboard:admin_bookings' %}"><i class="bi bi-calendar-check"></i> Bookings</a></li>
+  <li class="nav-item"><a class="nav-link {% if url_name == 'admin_transactions' %}active{% endif %}" href="{% url 'dashboard:admin_transactions' %}"><i class="bi bi-cash-coin"></i> Transactions</a></li>
+  <li class="nav-item"><a class="nav-link {% if 'complaint' in url_name %}active{% endif %}" href="{% url 'dashboard:admin_complaints' %}"><i class="bi bi-flag"></i> Complaints</a></li>
+  <li class="nav-item"><a class="nav-link {% if url_name == 'admin_categories' %}active{% endif %}" href="{% url 'dashboard:admin_categories' %}"><i class="bi bi-tags"></i> Categories</a></li>
+</ul>
+{% endwith %}

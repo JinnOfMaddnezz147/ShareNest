@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}{% if community %}Edit{% else %}New{% endif %} community{% endblock %}
+{% block content %}
+<h3 class="mb-3"><i class="bi bi-shield-check text-primary"></i> Administration</h3>
+{% include 'dashboard/_admin_nav.html' %}
+<div class="row"><div class="col-lg-7">
+  <div class="card"><div class="card-body p-4">
+    <h5 class="mb-3">{% if community %}Edit {{ community.name }}{% else %}Create a community{% endif %}</h5>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include 'partials/form_fields.html' %}
+      <button class="btn btn-primary" type="submit">Save community</button>
+      <a href="{% url 'dashboard:admin_communities' %}" class="btn btn-link">Cancel</a>
+    </form>
+  </div></div>
+</div></div>
+{% endblock %}

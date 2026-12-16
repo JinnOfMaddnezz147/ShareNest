@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load sharenest_tags %}
+{% block title %}Requests received{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h3 class="mb-0">Requests for my items</h3>
+  <form method="get" class="d-flex gap-2">
+    <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+      <option value="">All statuses</option>
+      {% for code, label in status_choices %}<option value="{{ code }}" {% if status == code %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+  </form>
+</div>
+<div class="card"><div class="table-responsive">
+<table class="table table-sn mb-0">
+  <thead><tr><th>#</th><th>Item</th><th>Borrower</th><th>Dates</th><th>Earning</th><th>Status</th><th class="text-end">Action</th></tr></thead>
+  <tbody>
+  {% for r in requests %}
+    <tr>
+      <td>{{ r.pk }}</td>
+      <td>{{ r.item.title }}</td>
+      <td><a href="{% url 'accounts:public_profile' r.borrower.pk %}" class="text-decoration-none">{{ r.borrower.get_full_name|default:r.borrower.username }}</a></td>
+      <td class="text-nowrap">{{ r.start_date|date:"d M" }} &ndash; {{ r.end_date|date:"d M Y" }}<div class="small text-muted">{{ r.days }} day{{ r.days|pluralize }}</div></td>
+      <td>{% if r.fee_total %}{{ r.fee_total|money }}{% else %}Free{% endif %}</td>
+      <td><span class="badge text-bg-{{ r.status|status_color }}">{{ r.get_status_display }}</span>{% if r.is_overdue %} <span class="badge text-bg-danger">Overdue</span>{% endif %}</td>
+      <td class="text-end text-nowrap">
+        {% if r.status == 'pending' %}
+          <form method="post" action="{% url 'bookings:decide' r.pk 'approve' %}" class="d-inline">{% csrf_token %}<input type="hidden" name="next" value="{% url 'bookings:incoming' %}"><button class="btn btn-sm btn-success">Accept</button></form>
+          <form method="post" action="{% url 'bookings:decide' r.pk 'reject' %}" class="d-inline">{% csrf_token %}<input type="hidden" name="next" value="{% url 'bookings:incoming' %}"><button class="btn btn-sm btn-outline-danger">Reject</button></form>
+        {% endif %}
+        <a href="{% url 'bookings:detail' r.pk %}" class="btn btn-sm btn-outline-primary">View</a>
+      </td>
+    </tr>
+  {% empty %}<tr><td colspan="7" class="text-center text-muted py-4">No requests yet.</td></tr>{% endfor %}
+  </tbody>
+</table></div></div>
+{% endblock %}

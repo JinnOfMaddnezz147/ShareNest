@@ -1,0 +1,102 @@
+{% load static sharenest_tags %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ShareNest{% endblock %} · ShareNest</title>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/sharenest.css' %}">
+</head>
+<body>
+<nav class="navbar navbar-expand-xl navbar-sn sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'core:home' %}"><i class="bi bi-house-heart-fill me-1"></i>ShareNest</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      {% if user.is_authenticated %}
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'items:browse' %}"><i class="bi bi-search"></i> Browse</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'communities:list' %}"><i class="bi bi-people"></i> Communities</a></li>
+        {% if not user.is_staff %}
+        <li class="nav-item"><a class="nav-link" href="{% url 'items:mine' %}"><i class="bi bi-box-seam"></i> My items</a></li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'bookings:incoming' %}" title="Requests received for my items"><i class="bi bi-inbox"></i> Requests
+            {% if nav_incoming %}<span class="badge rounded-pill text-bg-danger">{{ nav_incoming }}</span>{% endif %}</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'bookings:mine' %}" title="Items I am borrowing"><i class="bi bi-bag-check"></i> Borrowings
+            {% if nav_to_pay %}<span class="badge rounded-pill text-bg-warning">{{ nav_to_pay }} to pay</span>{% endif %}</a>
+        </li>
+        {% endif %}
+        {% if is_manager %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'dashboard:manager_home' %}"><i class="bi bi-person-gear"></i> Manager
+            {% if nav_pending_members %}<span class="badge rounded-pill text-bg-danger">{{ nav_pending_members }}</span>{% endif %}</a>
+        </li>
+        {% endif %}
+        {% if user.is_staff %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'dashboard:admin_home' %}"><i class="bi bi-shield-check"></i> Admin panel
+            {% if nav_open_complaints %}<span class="badge rounded-pill text-bg-danger">{{ nav_open_complaints }}</span>{% endif %}</a>
+        </li>
+        {% endif %}
+      </ul>
+      <ul class="navbar-nav align-items-lg-center">
+        {% if not user.is_staff %}
+        <li class="nav-item me-lg-2"><a class="btn btn-primary btn-sm" href="{% url 'items:add' %}"><i class="bi bi-plus-lg"></i> List an item</a></li>
+        {% endif %}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+            <i class="bi bi-person-circle"></i> {{ user.first_name|default:user.username }}
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            {% if not user.is_staff %}
+            <li><a class="dropdown-item" href="{% url 'accounts:profile' %}"><i class="bi bi-person"></i> My profile</a></li>
+            <li><a class="dropdown-item" href="{% url 'communities:my' %}"><i class="bi bi-people"></i> My communities</a></li>
+            <li><a class="dropdown-item" href="{% url 'bookings:history' %}"><i class="bi bi-clock-history"></i> Borrowing history</a></li>
+            <li><a class="dropdown-item" href="{% url 'bookings:transactions' %}"><i class="bi bi-receipt"></i> My transactions</a></li>
+            <li><a class="dropdown-item" href="{% url 'feedback:my_complaints' %}"><i class="bi bi-flag"></i> My complaints</a></li>
+            <li><hr class="dropdown-divider"></li>
+            {% endif %}
+            <li>
+              <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}
+                <button class="dropdown-item" type="submit"><i class="bi bi-box-arrow-right"></i> Log out</button>
+              </form>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      {% else %}
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="{% url 'core:about' %}">How it works</a></li>
+        <li class="nav-item"><a class="btn btn-outline-primary btn-sm" href="{% url 'accounts:login' %}">Log in</a></li>
+        <li class="nav-item"><a class="btn btn-primary btn-sm" href="{% url 'accounts:register' %}">Sign up</a></li>
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+  {% for message in messages %}
+  <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show" role="alert">
+    {{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer-sn py-3 mt-4">
+  <div class="container d-flex flex-wrap justify-content-between gap-2">
+    <span><i class="bi bi-house-heart-fill text-primary"></i> ShareNest &ndash; community-based item sharing &amp; borrowing</span>
+    <span>Student project &middot; payments are simulated (no real money)</span>
+  </div>
+</footer>
+<script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load sharenest_tags %}
+{% block title %}Transactions (admin){% endblock %}
+{% block content %}
+<h3 class="mb-3"><i class="bi bi-shield-check text-primary"></i> Administration</h3>
+{% include 'dashboard/_admin_nav.html' %}
+<div class="row g-3 mb-3">
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="card-body"><div class="stat-number">{{ payments|money }}</div><div class="small text-muted">Borrower payments</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="card-body"><div class="stat-number">{{ commission|money }}</div><div class="small text-muted">Platform commission ({{ COMMISSION_PERCENT }}%)</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="card-body"><div class="stat-number">{{ payouts|money }}</div><div class="small text-muted">Paid out to owners</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="card-body"><div class="stat-number">{{ refunds|money }}</div><div class="small text-muted">Deposits refunded</div></div></div></div>
+</div>
+<form method="get" class="mb-3" style="max-width:320px">
+  <select name="kind" class="form-select" onchange="this.form.submit()"><option value="">All transaction types</option>
+    {% for code, label in kind_choices %}<option value="{{ code }}" {% if kind == code %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+</form>
+<div class="card"><div class="table-responsive"><table class="table table-sn mb-0">
+  <thead><tr><th>Reference</th><th>Date</th><th>Type</th><th>User</th><th>Booking</th><th class="text-end">Amount</th></tr></thead>
+  <tbody>
+  {% for t in txns %}<tr>
+    <td><code>{{ t.reference }}</code></td><td>{{ t.created_at|date:"d M Y, H:i" }}</td><td>{{ t.get_kind_display }}</td>
+    <td>{{ t.user.username|default:"Platform" }}</td>
+    <td><a href="{% url 'bookings:detail' t.request.pk %}" class="text-decoration-none">#{{ t.request.pk }} {{ t.request.item.title }}</a></td>
+    <td class="text-end fw-semibold">{{ t.amount|money }}</td>
+  </tr>{% empty %}<tr><td colspan="6" class="text-center text-muted py-4">No transactions.</td></tr>{% endfor %}
+  </tbody></table></div></div>
+{% endblock %}

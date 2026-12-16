@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load sharenest_tags %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero p-4 p-md-5 mb-4 position-relative overflow-hidden">
+  <div class="row align-items-center">
+    <div class="col-lg-8">
+      <h1 class="display-5 fw-bold mb-3">Borrow it. Share it. <br class="d-none d-md-block">Don't buy it again.</h1>
+      <p class="lead mb-4">ShareNest connects neighbours so the drill you use twice a year can help someone else &mdash; for free or for a small fee.</p>
+      {% if user.is_authenticated %}
+        <a href="{% url 'items:browse' %}" class="btn btn-light btn-lg me-2"><i class="bi bi-search"></i> Browse items</a>
+        {% if not user.is_staff %}<a href="{% url 'items:add' %}" class="btn btn-outline-light btn-lg"><i class="bi bi-plus-lg"></i> List an item</a>{% endif %}
+      {% else %}
+        <a href="{% url 'accounts:register' %}" class="btn btn-light btn-lg me-2">Get started</a>
+        <a href="{% url 'accounts:login' %}" class="btn btn-outline-light btn-lg">Log in</a>
+      {% endif %}
+    </div>
+    <div class="col-lg-4 d-none d-lg-block text-end"><i class="bi bi-house-heart-fill hero-icon"></i></div>
+  </div>
+</section>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="card-body d-flex align-items-center gap-3"><span class="stat-icon"><i class="bi bi-people"></i></span><div><div class="stat-number">{{ stats.members }}</div><div class="small text-muted">Members</div></div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="card-body d-flex align-items-center gap-3"><span class="stat-icon"><i class="bi bi-geo-alt"></i></span><div><div class="stat-number">{{ stats.communities }}</div><div class="small text-muted">Communities</div></div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="card-body d-flex align-items-center gap-3"><span class="stat-icon"><i class="bi bi-box-seam"></i></span><div><div class="stat-number">{{ stats.items }}</div><div class="small text-muted">Items listed</div></div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="card-body d-flex align-items-center gap-3"><span class="stat-icon"><i class="bi bi-arrow-repeat"></i></span><div><div class="stat-number">{{ stats.shared }}</div><div class="small text-muted">Successful shares</div></div></div></div></div>
+</div>
+
+{% if user.is_authenticated %}
+  {% if not user.is_staff and not my_communities %}
+  <div class="alert alert-warning d-flex align-items-center gap-2">
+    <i class="bi bi-info-circle fs-5"></i>
+    <div>You haven't joined a community yet. <a href="{% url 'communities:list' %}" class="alert-link">Find your community</a> to see items shared near you.</div>
+  </div>
+  {% endif %}
+  {% if recent_items %}
+  <div class="d-flex justify-content-between align-items-end mb-3">
+    <h4 class="mb-0">Recently shared in your communities</h4>
+    <a href="{% url 'items:browse' %}">See all &rarr;</a>
+  </div>
+  <div class="row g-3">
+    {% for item in recent_items %}<div class="col-6 col-md-4">{% include 'partials/item_card.html' %}</div>{% endfor %}
+  </div>
+  {% endif %}
+{% else %}
+  <h4 class="mb-3">How it works</h4>
+  <div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card h-100"><div class="card-body"><i class="bi bi-person-plus fs-2 text-primary"></i><h6 class="mt-2">1. Join</h6><p class="small text-muted mb-0">Create one account and join your community.</p></div></div></div>
+    <div class="col-md-3"><div class="card h-100"><div class="card-body"><i class="bi bi-camera fs-2 text-primary"></i><h6 class="mt-2">2. List or search</h6><p class="small text-muted mb-0">Share what you don't use, or find what you need.</p></div></div></div>
+    <div class="col-md-3"><div class="card h-100"><div class="card-body"><i class="bi bi-calendar-check fs-2 text-primary"></i><h6 class="mt-2">3. Book</h6><p class="small text-muted mb-0">Pick dates, get approval, pay a fee/deposit if any.</p></div></div></div>
+    <div class="col-md-3"><div class="card h-100"><div class="card-body"><i class="bi bi-star fs-2 text-primary"></i><h6 class="mt-2">4. Return &amp; review</h6><p class="small text-muted mb-0">Return the item, get your deposit back, rate each other.</p></div></div></div>
+  </div>
+  {% if featured_communities %}
+  <h4 class="mb-3">Communities on ShareNest</h4>
+  <div class="row g-3">
+    {% for c in featured_communities %}
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h6><i class="bi bi-geo-alt text-primary"></i> {{ c.name }}</h6><p class="small text-muted mb-0">{{ c.description|truncatechars:110 }}</p></div></div></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endif %}
+{% endblock %}

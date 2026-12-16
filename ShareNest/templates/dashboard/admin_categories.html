@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Categories (admin){% endblock %}
+{% block content %}
+<h3 class="mb-3"><i class="bi bi-shield-check text-primary"></i> Administration</h3>
+{% include 'dashboard/_admin_nav.html' %}
+<div class="row g-4">
+  <div class="col-lg-7"><div class="card"><div class="table-responsive"><table class="table table-sn mb-0">
+    <thead><tr><th>Category</th><th>Icon class</th><th>Items</th></tr></thead>
+    <tbody>{% for c in categories %}<tr><td><i class="bi {{ c.icon }} text-primary"></i> {{ c.name }}</td><td><code>{{ c.icon }}</code></td><td>{{ c.item_total }}</td></tr>{% endfor %}</tbody>
+  </table></div></div></div>
+  <div class="col-lg-5"><div class="card"><div class="card-body">
+    <h6>Add category</h6>
+    <form method="post" novalidate>{% csrf_token %}{% include 'partials/form_fields.html' %}<button class="btn btn-primary">Add</button></form>
+    <div class="form-text mt-2">Icons come from <a href="https://icons.getbootstrap.com/" target="_blank" rel="noopener">Bootstrap Icons</a> (e.g. <code>bi-camera</code>).</div>
+  </div></div></div>
+</div>
+{% endblock %}

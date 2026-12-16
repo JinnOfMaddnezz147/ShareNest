@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load sharenest_tags %}
+{% block title %}Complaint #{{ complaint.pk }}{% endblock %}
+{% block content %}
+<h3 class="mb-3"><i class="bi bi-shield-check text-primary"></i> Administration</h3>
+{% include 'dashboard/_admin_nav.html' %}
+<div class="row g-4">
+  <div class="col-lg-7"><div class="card"><div class="card-body">
+    <div class="d-flex justify-content-between"><h5>{{ complaint.subject }}</h5><span class="badge text-bg-{{ complaint.status|status_color }} align-self-start">{{ complaint.get_status_display }}</span></div>
+    <div class="small text-muted mb-3">#{{ complaint.pk }} &middot; {{ complaint.get_category_display }} &middot; reported by <strong>{{ complaint.complainant.username }}</strong> on {{ complaint.created_at|date:"d M Y, H:i" }}</div>
+    <p style="white-space: pre-line">{{ complaint.description }}</p>
+    <hr>
+    <ul class="small mb-0">
+      {% if complaint.against_user %}<li>Against: {{ complaint.against_user.username }}</li>{% endif %}
+      {% if complaint.item %}<li>Item: <a href="{% url 'items:detail' complaint.item.pk %}">{{ complaint.item.title }}</a></li>{% endif %}
+      {% if complaint.request %}<li>Booking: <a href="{% url 'bookings:detail' complaint.request.pk %}">#{{ complaint.request.pk }}</a></li>{% endif %}
+      {% if complaint.community %}<li>Community: {{ complaint.community.name }}</li>{% endif %}
+    </ul>
+  </div></div></div>
+  <div class="col-lg-5"><div class="card"><div class="card-body">
+    <h6>Respond</h6>
+    <form method="post" novalidate>{% csrf_token %}
+      {% include 'partials/form_fields.html' %}
+      <button class="btn btn-primary">Save response</button>
+      <a href="{% url 'dashboard:admin_complaints' %}" class="btn btn-link">Back</a>
+    </form>
+  </div></div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load sharenest_tags %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card"><div class="card-body text-center">
+      {% if profile_user.profile.avatar %}<img src="{{ profile_user.profile.avatar.url }}" class="avatar avatar-lg mb-3" alt="">
+      {% else %}<div class="avatar avatar-lg mb-3">{{ profile_user.first_name|default:profile_user.username|slice:":1"|upper }}</div>{% endif %}
+      <h5 class="mb-0">{{ profile_user.get_full_name|default:profile_user.username }}</h5>
+      <div class="text-muted small mb-2">@{{ profile_user.username }}</div>
+      {% if rating.count %}<div>{{ rating.avg|stars }} <small class="text-muted">{{ rating.avg|floatformat:1 }} ({{ rating.count }})</small></div>
+      {% else %}<div class="small text-muted">No reviews yet</div>{% endif %}
+      {% if profile_user.profile.bio %}<p class="small mt-3">{{ profile_user.profile.bio }}</p>{% endif %}
+      <ul class="list-unstyled small text-start mt-3 mb-3">
+        <li><i class="bi bi-envelope text-primary"></i> {{ profile_user.email }}</li>
+        {% if profile_user.profile.phone %}<li><i class="bi bi-telephone text-primary"></i> {{ profile_user.profile.phone }}</li>{% endif %}
+        {% if profile_user.profile.address %}<li><i class="bi bi-geo-alt text-primary"></i> {{ profile_user.profile.address }}</li>{% endif %}
+      </ul>
+      <a href="{% url 'accounts:profile_edit' %}" class="btn btn-outline-primary btn-sm"><i class="bi bi-pencil"></i> Edit profile</a>
+    </div></div>
+  </div>
+  <div class="col-lg-8">
+    <div class="row g-3 mb-3">
+      <div class="col-4"><div class="card stat-card"><div class="card-body"><div class="stat-number">{{ my_items }}</div><div class="small text-muted">Items listed</div></div></div></div>
+      <div class="col-4"><div class="card stat-card"><div class="card-body"><div class="stat-number">{{ lent }}</div><div class="small text-muted">Times lent</div></div></div></div>
+      <div class="col-4"><div class="card stat-card"><div class="card-body"><div class="stat-number">{{ borrowed }}</div><div class="small text-muted">Times borrowed</div></div></div></div>
+    </div>
+    <div class="card mb-3"><div class="card-body">
+      <h6>My communities</h6>
+      {% for m in memberships %}<a class="badge text-bg-light border text-decoration-none me-1" href="{% url 'communities:detail' m.community.pk %}"><i class="bi bi-geo-alt"></i> {{ m.community.name }}</a>
+      {% empty %}<span class="text-muted small">You haven't joined any community. <a href="{% url 'communities:list' %}">Find one</a>.</span>{% endfor %}
+    </div></div>
+    <div class="card"><div class="card-body">
+      <h6>Recent reviews about me</h6>
+      {% for r in reviews %}
+        <div class="border-bottom py-2">
+          <div>{{ r.rating|stars }} <small class="text-muted">from {{ r.reviewer.username }} &middot; {{ r.request.item.title }} &middot; {{ r.created_at|date:"d M Y" }}</small></div>
+          {% if r.comment %}<div class="small">{{ r.comment }}</div>{% endif %}
+        </div>
+      {% empty %}<p class="text-muted small mb-0">No reviews yet. They appear after completed borrowings.</p>{% endfor %}
+    </div></div>
+  </div>
+</div>
+{% endblock %}

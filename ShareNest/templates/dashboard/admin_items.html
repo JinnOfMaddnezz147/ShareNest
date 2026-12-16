@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load sharenest_tags %}
+{% block title %}Listings (admin){% endblock %}
+{% block content %}
+<h3 class="mb-3"><i class="bi bi-shield-check text-primary"></i> Administration</h3>
+{% include 'dashboard/_admin_nav.html' %}
+<form class="d-flex gap-2 mb-3" method="get" style="max-width:420px">
+  <input class="form-control" name="q" value="{{ q }}" placeholder="Search item or owner"><button class="btn btn-primary"><i class="bi bi-search"></i></button>
+</form>
+<div class="card"><div class="table-responsive"><table class="table table-sn mb-0">
+  <thead><tr><th>Item</th><th>Owner</th><th>Category</th><th>Fee / deposit</th><th>Lent</th><th>Complaints</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for i in items %}<tr>
+    <td><a href="{% url 'items:detail' i.pk %}" class="text-decoration-none">{{ i.title }}</a></td><td>{{ i.owner.username }}</td><td>{{ i.category.name }}</td>
+    <td>{% if i.is_free %}Free{% else %}{{ i.borrow_fee|money }}/day{% if i.security_deposit %} + {{ i.security_deposit|money }}{% endif %}{% endif %}</td>
+    <td>{{ i.times_lent }}</td><td>{{ i.complaint_total }}</td>
+    <td>{% if i.is_hidden %}<span class="badge text-bg-danger">Hidden</span>{% else %}<span class="badge text-bg-{{ i.availability_color }}">{{ i.availability_label }}</span>{% endif %}</td>
+    <td class="text-end"><form method="post" action="{% url 'dashboard:admin_item_toggle' i.pk %}">{% csrf_token %}
+      <button class="btn btn-sm {% if i.is_hidden %}btn-outline-success{% else %}btn-outline-danger{% endif %}">{% if i.is_hidden %}Unhide{% else %}Hide{% endif %}</button></form></td>
+  </tr>{% empty %}<tr><td colspan="8" class="text-center text-muted py-4">No items.</td></tr>{% endfor %}
+  </tbody></table></div></div>
+{% endblock %}

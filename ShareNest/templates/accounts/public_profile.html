@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load sharenest_tags %}
+{% block title %}{{ owner.username }}{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center gap-3 mb-4">
+  {% if owner.profile.avatar %}<img src="{{ owner.profile.avatar.url }}" class="avatar avatar-lg" alt="">
+  {% else %}<div class="avatar avatar-lg">{{ owner.first_name|default:owner.username|slice:":1"|upper }}</div>{% endif %}
+  <div>
+    <h3 class="mb-0">{{ owner.get_full_name|default:owner.username }}</h3>
+    <div class="text-muted small">@{{ owner.username }} &middot; member since {{ owner.date_joined|date:"M Y" }}</div>
+    {% if rating.count %}<div>{{ rating.avg|stars }} <small class="text-muted">{{ rating.avg|floatformat:1 }} from {{ rating.count }} review{{ rating.count|pluralize }}</small></div>{% endif %}
+    {% if owner.profile.bio %}<div class="small mt-1">{{ owner.profile.bio }}</div>{% endif %}
+  </div>
+  <a class="btn btn-outline-danger btn-sm ms-auto" href="{% url 'feedback:complaint_new' %}?user={{ owner.pk }}"><i class="bi bi-flag"></i> Report</a>
+</div>
+<h5>Items shared with you</h5>
+<div class="row g-3 mb-4">
+  {% for item in items %}<div class="col-6 col-md-4 col-lg-3">{% include 'partials/item_card.html' %}</div>
+  {% empty %}<p class="text-muted">No items visible to you.</p>{% endfor %}
+</div>
+<h5>Reviews</h5>
+{% for r in reviews %}
+  <div class="border-bottom py-2">
+    <div>{{ r.rating|stars }} <small class="text-muted">from {{ r.reviewer.username }} &middot; {{ r.created_at|date:"d M Y" }}</small></div>
+    {% if r.comment %}<div class="small">{{ r.comment }}</div>{% endif %}
+  </div>
+{% empty %}<p class="text-muted">No reviews yet.</p>{% endfor %}
+{% endblock %}

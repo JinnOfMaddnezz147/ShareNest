@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Browse items{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <aside class="col-lg-3">
+    <form method="get" class="card"><div class="card-body">
+      <h6 class="mb-3"><i class="bi bi-funnel"></i> Search &amp; filter</h6>
+      <div class="mb-3"><label class="form-label">Keyword</label><input class="form-control" name="q" value="{{ params.q }}" placeholder="drill, tent, guitar..."></div>
+      <div class="mb-3"><label class="form-label">Category</label>
+        <select class="form-select" name="category"><option value="">All categories</option>
+          {% for c in categories %}<option value="{{ c.pk }}" {% if params.category == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+        </select></div>
+      {% if communities %}
+      <div class="mb-3"><label class="form-label">Community</label>
+        <select class="form-select" name="community"><option value="">All my communities</option>
+          {% for c in communities %}<option value="{{ c.pk }}" {% if params.community == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+        </select></div>
+      {% endif %}
+      <div class="mb-3"><label class="form-label">Price</label>
+        <select class="form-select" name="fee">
+          <option value="">Any</option>
+          <option value="free" {% if params.fee == 'free' %}selected{% endif %}>Free only</option>
+          <option value="paid" {% if params.fee == 'paid' %}selected{% endif %}>Paid (fee / deposit)</option>
+        </select></div>
+      <div class="mb-3"><label class="form-label">Needed from</label><input type="date" class="form-control" name="start" value="{{ params.start }}"></div>
+      <div class="mb-3"><label class="form-label">Needed until</label><input type="date" class="form-control" name="end" value="{{ params.end }}"></div>
+      <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" name="available" value="1" id="av" {% if only_available %}checked{% endif %}>
+        <label class="form-check-label" for="av">Only items the owner has made available</label>
+      </div>
+      <button class="btn btn-primary w-100">Search</button>
+      <a href="{% url 'items:browse' %}?available=1" class="btn btn-link w-100 btn-sm">Reset</a>
+    </div></form>
+  </aside>
+  <div class="col-lg-9">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="mb-0">Browse items <small class="text-muted fs-6">({{ total }} found)</small></h4>
+    </div>
+    <div class="row g-3">
+      {% for item in page %}<div class="col-6 col-md-4">{% include 'partials/item_card.html' %}</div>
+      {% empty %}
+      <div class="col-12"><div class="card"><div class="card-body text-center text-muted py-5">
+        <i class="bi bi-emoji-neutral fs-1"></i><p class="mb-0 mt-2">No items match your search. Make sure you have joined a community.</p>
+      </div></div></div>
+      {% endfor %}
+    </div>
+    {% include 'partials/pagination.html' %}
+  </div>
+</div>
+{% endblock %}

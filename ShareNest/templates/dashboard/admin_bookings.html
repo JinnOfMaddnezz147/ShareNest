@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load sharenest_tags %}
+{% block title %}Bookings (admin){% endblock %}
+{% block content %}
+<h3 class="mb-3"><i class="bi bi-shield-check text-primary"></i> Administration</h3>
+{% include 'dashboard/_admin_nav.html' %}
+<form method="get" class="mb-3" style="max-width:260px">
+  <select name="status" class="form-select" onchange="this.form.submit()"><option value="">All statuses</option>
+    {% for code, label in status_choices %}<option value="{{ code }}" {% if status == code %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+</form>
+<div class="card"><div class="table-responsive"><table class="table table-sn mb-0">
+  <thead><tr><th>#</th><th>Item</th><th>Owner</th><th>Borrower</th><th>Dates</th><th>Fee</th><th>Deposit</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for r in requests %}<tr>
+    <td><a href="{% url 'bookings:detail' r.pk %}">{{ r.pk }}</a></td><td>{{ r.item.title }}</td><td>{{ r.item.owner.username }}</td><td>{{ r.borrower.username }}</td>
+    <td class="text-nowrap">{{ r.start_date|date:"d M" }} &ndash; {{ r.end_date|date:"d M Y" }}</td>
+    <td>{{ r.fee_total|money }}</td><td>{{ r.deposit_amount|money }}</td>
+    <td><span class="badge text-bg-{{ r.status|status_color }}">{{ r.get_status_display }}</span>{% if r.is_overdue %} <span class="badge text-bg-danger">Overdue</span>{% endif %}</td>
+  </tr>{% empty %}<tr><td colspan="8" class="text-center text-muted py-4">No bookings.</td></tr>{% endfor %}
+  </tbody></table></div></div>
+{% endblock %}

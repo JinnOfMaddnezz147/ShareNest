@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load sharenest_tags %}
+{% block title %}My borrowings{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h3 class="mb-0">My borrowing requests</h3>
+  <form method="get" class="d-flex gap-2">
+    <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+      <option value="">All statuses</option>
+      {% for code, label in status_choices %}<option value="{{ code }}" {% if status == code %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+  </form>
+</div>
+<div class="card"><div class="table-responsive">
+<table class="table table-sn mb-0">
+  <thead><tr><th>#</th><th>Item</th><th>Owner</th><th>Dates</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for r in requests %}
+    <tr>
+      <td>{{ r.pk }}</td>
+      <td><a href="{% url 'items:detail' r.item.pk %}" class="text-decoration-none">{{ r.item.title }}</a></td>
+      <td>{{ r.item.owner.username }}</td>
+      <td class="text-nowrap">{{ r.start_date|date:"d M" }} &ndash; {{ r.end_date|date:"d M Y" }}<div class="small text-muted">{{ r.days }} day{{ r.days|pluralize }}</div></td>
+      <td>{% if r.needs_payment %}{{ r.amount_to_pay|money }}{% else %}Free{% endif %}</td>
+      <td><span class="badge text-bg-{{ r.status|status_color }}">{{ r.get_status_display }}</span>{% if r.is_overdue %} <span class="badge text-bg-danger">Overdue</span>{% endif %}</td>
+      <td class="text-end">
+        {% if r.status == 'approved' and r.needs_payment %}<a href="{% url 'bookings:pay' r.pk %}" class="btn btn-sm btn-warning">Pay now</a>{% endif %}
+        <a href="{% url 'bookings:detail' r.pk %}" class="btn btn-sm btn-outline-primary">View</a>
+      </td>
+    </tr>
+  {% empty %}<tr><td colspan="7" class="text-center text-muted py-4">No requests yet. <a href="{% url 'items:browse' %}">Browse items</a> to borrow something.</td></tr>{% endfor %}
+  </tbody>
+</table></div></div>
+{% endblock %}

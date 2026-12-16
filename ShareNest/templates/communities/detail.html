@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}{{ community.name }}{% endblock %}
+{% block content %}
+<div class="card mb-4"><div class="card-body d-flex flex-wrap justify-content-between gap-3">
+  <div>
+    <h3 class="mb-1">{{ community.name }}</h3>
+    {% if community.location %}<div class="text-muted small mb-2"><i class="bi bi-geo-alt"></i> {{ community.location }}</div>{% endif %}
+    <p class="mb-2">{{ community.description }}</p>
+    <div class="small text-muted">
+      <i class="bi bi-people"></i> {{ community.member_count }} members
+      {% if community.manager %}&middot; <i class="bi bi-person-gear"></i> Manager: {{ community.manager.get_full_name|default:community.manager.username }}{% endif %}
+    </div>
+  </div>
+  <div class="text-end">
+    {% if is_manager %}<a class="btn btn-outline-primary" href="{% url 'dashboard:manager_community' community.pk %}"><i class="bi bi-person-gear"></i> Manage community</a>
+    {% elif is_member %}
+      <form method="post" action="{% url 'communities:leave' community.pk %}" onsubmit="return confirm('Leave this community?')">{% csrf_token %}
+        <button class="btn btn-outline-secondary btn-sm">Leave community</button></form>
+    {% elif membership.status == 'pending' %}<span class="badge text-bg-warning p-2">Join request pending</span>
+    {% elif not user.is_staff %}
+      <form method="post" action="{% url 'communities:join' community.pk %}">{% csrf_token %}<button class="btn btn-primary">Request to join</button></form>
+    {% endif %}
+  </div>
+</div></div>
+
+{% if can_view %}
+  <h5>Items shared here ({{ items|length }})</h5>
+  <div class="row g-3 mb-4">
+    {% for item in items %}<div class="col-6 col-md-4 col-lg-3">{% include 'partials/item_card.html' %}</div>
+    {% empty %}<p class="text-muted">Nothing has been shared here yet.</p>{% endfor %}
+  </div>
+  <h5>Members</h5>
+  <div class="d-flex flex-wrap gap-2">
+    {% for m in members %}<a href="{% url 'accounts:public_profile' m.user.pk %}" class="badge text-bg-light border text-decoration-none p-2"><i class="bi bi-person"></i> {{ m.user.get_full_name|default:m.user.username }}</a>{% endfor %}
+  </div>
+{% else %}
+  <div class="alert alert-info"><i class="bi bi-lock"></i> Join this community to see the items shared by its members.</div>
+{% endif %}
+{% endblock %}

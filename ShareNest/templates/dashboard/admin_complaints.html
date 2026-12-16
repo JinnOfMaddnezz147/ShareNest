@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load sharenest_tags %}
+{% block title %}Complaints (admin){% endblock %}
+{% block content %}
+<h3 class="mb-3"><i class="bi bi-shield-check text-primary"></i> Administration</h3>
+{% include 'dashboard/_admin_nav.html' %}
+<form method="get" class="mb-3" style="max-width:260px">
+  <select name="status" class="form-select" onchange="this.form.submit()"><option value="">All statuses</option>
+    {% for code, label in status_choices %}<option value="{{ code }}" {% if status == code %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+</form>
+<div class="card"><div class="table-responsive"><table class="table table-sn mb-0">
+  <thead><tr><th>#</th><th>Subject</th><th>Type</th><th>By</th><th>Against</th><th>Community</th><th>Date</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for c in complaints %}<tr>
+    <td>{{ c.pk }}</td><td>{{ c.subject|truncatechars:40 }}</td><td>{{ c.get_category_display }}</td><td>{{ c.complainant.username }}</td>
+    <td>{{ c.against_user.username|default:"-" }}</td><td>{{ c.community.name|default:"-" }}</td><td>{{ c.created_at|date:"d M Y" }}</td>
+    <td><span class="badge text-bg-{{ c.status|status_color }}">{{ c.get_status_display }}</span></td>
+    <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'dashboard:admin_complaint_detail' c.pk %}">Review</a></td>
+  </tr>{% empty %}<tr><td colspan="9" class="text-center text-muted py-4">No complaints.</td></tr>{% endfor %}
+  </tbody></table></div></div>
+{% endblock %}

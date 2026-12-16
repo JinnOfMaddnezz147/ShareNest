@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load sharenest_tags %}
+{% block title %}My complaints{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">My complaints</h3>
+  <a href="{% url 'feedback:complaint_new' %}" class="btn btn-danger btn-sm"><i class="bi bi-flag"></i> New complaint</a>
+</div>
+<div class="card"><div class="table-responsive"><table class="table table-sn mb-0">
+  <thead><tr><th>#</th><th>Subject</th><th>Against</th><th>Date</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for c in complaints %}<tr>
+    <td>{{ c.pk }}</td><td>{{ c.subject }}</td><td>{{ c.against_user.username|default:"-" }}</td><td>{{ c.created_at|date:"d M Y" }}</td>
+    <td><span class="badge text-bg-{{ c.status|status_color }}">{{ c.get_status_display }}</span></td>
+    <td class="text-end"><a href="{% url 'feedback:complaint_detail' c.pk %}" class="btn btn-sm btn-outline-primary">View</a></td>
+  </tr>{% empty %}<tr><td colspan="6" class="text-center text-muted py-4">You haven't reported anything.</td></tr>{% endfor %}
+  </tbody></table></div></div>
+{% endblock %}

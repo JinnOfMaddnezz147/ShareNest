@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load sharenest_tags %}
+{% block title %}My items{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">My items</h3>
+  <a href="{% url 'items:add' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> List an item</a>
+</div>
+<div class="card"><div class="table-responsive">
+<table class="table table-sn align-middle mb-0">
+  <thead><tr><th>Item</th><th>Category</th><th>Fee / deposit</th><th>Status</th><th>Lent</th><th>Pending</th><th></th></tr></thead>
+  <tbody>
+  {% for item in items %}
+    <tr>
+      <td><a href="{% url 'items:detail' item.pk %}" class="fw-semibold text-decoration-none">{{ item.title }}</a></td>
+      <td>{{ item.category.name }}</td>
+      <td>{% if item.is_free %}Free{% else %}{{ item.borrow_fee|money }}/day{% if item.security_deposit %} + {{ item.security_deposit|money }}{% endif %}{% endif %}</td>
+      <td><span class="badge text-bg-{{ item.availability_color }}">{{ item.availability_label }}</span></td>
+      <td>{{ item.times_lent }}</td>
+      <td>{% if item.pending_requests %}<a href="{% url 'bookings:incoming' %}?status=pending" class="badge text-bg-danger text-decoration-none">{{ item.pending_requests }}</a>{% else %}0{% endif %}</td>
+      <td class="text-end text-nowrap">
+        <form method="post" action="{% url 'items:toggle' item.pk %}" class="d-inline">{% csrf_token %}
+          <button class="btn btn-sm btn-outline-secondary" title="Toggle availability">{% if item.is_available %}<i class="bi bi-toggle-on"></i>{% else %}<i class="bi bi-toggle-off"></i>{% endif %}</button></form>
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'items:edit' item.pk %}"><i class="bi bi-pencil"></i></a>
+      </td>
+    </tr>
+  {% empty %}<tr><td colspan="7" class="text-center text-muted py-4">You haven't listed anything yet.</td></tr>{% endfor %}
+  </tbody>
+</table></div></div>
+{% endblock %}

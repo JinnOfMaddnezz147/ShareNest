@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<h3 class="mb-3"><i class="bi bi-shield-check text-primary"></i> Administration</h3>
+{% include 'dashboard/_admin_nav.html' %}
+<form class="d-flex gap-2 mb-3" method="get" style="max-width:420px">
+  <input class="form-control" name="q" value="{{ q }}" placeholder="Search username, name or email"><button class="btn btn-primary"><i class="bi bi-search"></i></button>
+</form>
+<div class="card"><div class="table-responsive"><table class="table table-sn mb-0">
+  <thead><tr><th>User</th><th>Email</th><th>Joined</th><th>Items</th><th>Borrowings</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for u in users %}<tr>
+    <td><strong>{{ u.get_full_name|default:u.username }}</strong><div class="small text-muted">@{{ u.username }}</div></td>
+    <td>{{ u.email }}</td><td>{{ u.date_joined|date:"d M Y" }}</td><td>{{ u.item_total }}</td><td>{{ u.borrow_total }}</td>
+    <td>{% if u.is_active %}<span class="badge text-bg-success">Active</span>{% else %}<span class="badge text-bg-secondary">Deactivated</span>{% endif %}</td>
+    <td class="text-end"><form method="post" action="{% url 'dashboard:admin_user_toggle' u.pk %}" onsubmit="return confirm('Change this account status?')">{% csrf_token %}
+      <button class="btn btn-sm {% if u.is_active %}btn-outline-danger{% else %}btn-outline-success{% endif %}">{% if u.is_active %}Deactivate{% else %}Activate{% endif %}</button></form></td>
+  </tr>{% empty %}<tr><td colspan="7" class="text-center text-muted py-4">No users found.</td></tr>{% endfor %}
+  </tbody></table></div></div>
+{% endblock %}

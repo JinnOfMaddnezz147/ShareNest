@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load sharenest_tags %}
+{% block title %}Pay for booking #{{ req.pk }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center g-4">
+  <div class="col-lg-5">
+    <div class="card"><div class="card-body p-4">
+      <div class="alert alert-warning small"><i class="bi bi-exclamation-triangle"></i> <strong>Demo payment.</strong> No real money is charged and nothing you type here is stored.</div>
+      <h5 class="mb-3">Secure checkout</h5>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% include 'partials/form_fields.html' %}
+        <button class="btn btn-primary w-100 btn-lg" type="submit"><i class="bi bi-lock"></i> Pay {{ req.amount_to_pay|money }}</button>
+      </form>
+    </div></div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card"><div class="card-body">
+      <h6 class="text-muted text-uppercase small">Order summary</h6>
+      <div class="fw-semibold">{{ req.item.title }}</div>
+      <div class="small text-muted mb-3">{{ req.start_date|date:"d M" }} &ndash; {{ req.end_date|date:"d M Y" }} ({{ req.days }} day{{ req.days|pluralize }})</div>
+      <div class="d-flex justify-content-between"><span>Borrowing fee</span><span>{{ req.fee_total|money }}</span></div>
+      <div class="d-flex justify-content-between"><span>Refundable deposit</span><span>{{ req.deposit_amount|money }}</span></div>
+      <hr class="my-2">
+      <div class="d-flex justify-content-between fw-bold"><span>Total</span><span>{{ req.amount_to_pay|money }}</span></div>
+      <div class="form-text mt-2">The deposit comes back to you when the owner confirms the item was returned in good condition.</div>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

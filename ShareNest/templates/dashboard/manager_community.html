@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load sharenest_tags %}
+{% block title %}Manage {{ community.name }}{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb"><ol class="breadcrumb small">
+  <li class="breadcrumb-item"><a href="{% url 'dashboard:manager_home' %}">Manager</a></li>
+  <li class="breadcrumb-item active">{{ community.name }}</li>
+</ol></nav>
+<h3 class="mb-3">{{ community.name }}</h3>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="card-body"><div class="stat-number">{{ stats.members }}</div><div class="small text-muted">Members</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="card-body"><div class="stat-number">{{ stats.items }}</div><div class="small text-muted">Items shared</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="card-body"><div class="stat-number">{{ stats.active_loans }}</div><div class="small text-muted">Items on loan</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="card-body"><div class="stat-number">{{ stats.completed }}</div><div class="small text-muted">Completed shares</div></div></div></div>
+</div>
+
+<div class="card mb-4 {% if pending %}border-warning{% endif %}"><div class="card-body">
+  <h5><i class="bi bi-person-plus"></i> Join requests <span class="badge text-bg-{% if pending %}warning{% else %}secondary{% endif %}">{{ pending|length }}</span></h5>
+  {% for m in pending %}
+    <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+      <div><strong>{{ m.user.get_full_name|default:m.user.username }}</strong> <span class="text-muted small">@{{ m.user.username }} &middot; requested {{ m.requested_at|date:"d M Y" }}</span></div>
+      <div>
+        <form method="post" action="{% url 'dashboard:membership_action' m.pk 'approve' %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-success">Approve</button></form>
+        <form method="post" action="{% url 'dashboard:membership_action' m.pk 'reject' %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Reject</button></form>
+      </div>
+    </div>
+  {% empty %}<p class="text-muted small mb-0">No pending requests.</p>{% endfor %}
+</div></div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <h5>Members</h5>
+    <div class="card"><div class="table-responsive"><table class="table table-sn mb-0">
+      <thead><tr><th>Member</th><th>Joined</th><th></th></tr></thead>
+      <tbody>
+      {% for m in members %}<tr>
+        <td><a href="{% url 'accounts:public_profile' m.user.pk %}" class="text-decoration-none">{{ m.user.get_full_name|default:m.user.username }}</a>
+          {% if m.user_id == community.manager_id %}<span class="badge text-bg-primary">Manager</span>{% endif %}</td>
+        <td>{{ m.decided_at|default:m.requested_at|date:"d M Y" }}</td>
+        <td class="text-end">{% if m.user_id != community.manager_id %}
+          <form method="post" action="{% url 'dashboard:membership_action' m.pk 'remove' %}" onsubmit="return confirm('Remove this member?')">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Remove</button></form>{% endif %}</td>
+      </tr>{% endfor %}
+      </tbody></table></div></div>
+  </div>
+  <div class="col-lg-6">
+    <h5>Items shared in this community</h5>
+    <div class="card"><div class="table-responsive"><table class="table table-sn mb-0">
+      <thead><tr><th>Item</th><th>Owner</th><th>Status</th><th>Lent</th></tr></thead>
+      <tbody>
+      {% for i in items %}<tr>
+        <td><a href="{% url 'items:detail' i.pk %}" class="text-decoration-none">{{ i.title }}</a></td><td>{{ i.owner.username }}</td>
+        <td><span class="badge text-bg-{{ i.availability_color }}">{{ i.availability_label }}</span></td><td>{{ i.times_lent }}</td>
+      </tr>{% empty %}<tr><td colspan="4" class="text-center text-muted py-3">No items yet.</td></tr>{% endfor %}
+      </tbody></table></div></div>
+  </div>
+</div>
+
+<h5 class="mt-4">Recent borrowing activity</h5>
+<div class="card mb-4"><div class="table-responsive"><table class="table table-sn mb-0">
+  <thead><tr><th>#</th><th>Item</th><th>Lender</th><th>Borrower</th><th>Dates</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for r in activity %}<tr>
+    <td>{{ r.pk }}</td><td>{{ r.item.title }}</td><td>{{ r.item.owner.username }}</td><td>{{ r.borrower.username }}</td>
+    <td>{{ r.start_date|date:"d M" }} &ndash; {{ r.end_date|date:"d M" }}</td>
+    <td><span class="badge text-bg-{{ r.status|status_color }}">{{ r.get_status_display }}</span></td>
+  </tr>{% empty %}<tr><td colspan="6" class="text-center text-muted py-3">No activity yet.</td></tr>{% endfor %}
+  </tbody></table></div></div>
+
+<h5>Reported issues in this community</h5>
+<div class="card"><div class="table-responsive"><table class="table table-sn mb-0">
+  <thead><tr><th>#</th><th>Subject</th><th>Reported by</th><th>Date</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for c in complaints %}<tr>
+    <td>{{ c.pk }}</td><td>{{ c.subject }}</td><td>{{ c.complainant.username }}</td><td>{{ c.created_at|date:"d M Y" }}</td>
+    <td><span class="badge text-bg-{{ c.status|status_color }}">{{ c.get_status_display }}</span></td>
+    <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'feedback:complaint_detail' c.pk %}">View</a></td>
+  </tr>{% empty %}<tr><td colspan="6" class="text-center text-muted py-3">No reported issues.</td></tr>{% endfor %}
+  </tbody></table></div></div>
+{% endblock %}

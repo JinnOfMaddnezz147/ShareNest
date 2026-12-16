@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-7">
+  <div class="card"><div class="card-body p-4">
+    <h4 class="mb-3">{{ title }}</h4>
+    {% if item.image %}<img src="{{ item.image.url }}" class="img-thumbnail mb-3" style="max-height:140px" alt="current image">{% endif %}
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+      {% include 'partials/form_fields.html' %}
+      <button class="btn btn-primary" type="submit">Save item</button>
+      <a href="{% url 'items:mine' %}" class="btn btn-link">Cancel</a>
+    </form>
+  </div></div>
+</div></div>
+{% endblock %}

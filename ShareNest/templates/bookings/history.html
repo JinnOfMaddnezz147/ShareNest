@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load sharenest_tags %}
+{% block title %}Borrowing history{% endblock %}
+{% block content %}
+<h3 class="mb-3">Borrowing history</h3>
+
+<h6 class="text-muted text-uppercase small">In progress</h6>
+<div class="card mb-4"><div class="table-responsive"><table class="table table-sn mb-0">
+  <thead><tr><th>#</th><th>Item</th><th>Role</th><th>Dates</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for r in active %}<tr>
+    <td>{{ r.pk }}</td><td>{{ r.item.title }}</td>
+    <td>{% if r.borrower_id == user.id %}<span class="badge text-bg-light border">Borrower</span>{% else %}<span class="badge text-bg-light border">Lender</span>{% endif %}</td>
+    <td>{{ r.start_date|date:"d M" }} &ndash; {{ r.end_date|date:"d M Y" }}</td>
+    <td><span class="badge text-bg-{{ r.status|status_color }}">{{ r.get_status_display }}</span></td>
+    <td class="text-end"><a href="{% url 'bookings:detail' r.pk %}" class="btn btn-sm btn-outline-primary">View</a></td>
+  </tr>{% empty %}<tr><td colspan="6" class="text-center text-muted py-3">Nothing in progress.</td></tr>{% endfor %}
+  </tbody></table></div></div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <h6 class="text-muted text-uppercase small">Items I borrowed</h6>
+    <div class="card"><div class="table-responsive"><table class="table table-sn mb-0">
+      <thead><tr><th>Item</th><th>From</th><th>Dates</th><th>Status</th></tr></thead>
+      <tbody>{% for r in borrowed %}<tr>
+        <td><a href="{% url 'bookings:detail' r.pk %}" class="text-decoration-none">{{ r.item.title }}</a></td>
+        <td>{{ r.item.owner.username }}</td><td>{{ r.start_date|date:"d M" }} &ndash; {{ r.end_date|date:"d M Y" }}</td>
+        <td><span class="badge text-bg-{{ r.status|status_color }}">{{ r.get_status_display }}</span></td></tr>
+      {% empty %}<tr><td colspan="4" class="text-center text-muted py-3">No finished borrowings.</td></tr>{% endfor %}</tbody>
+    </table></div></div>
+  </div>
+  <div class="col-lg-6">
+    <h6 class="text-muted text-uppercase small">Items I lent</h6>
+    <div class="card"><div class="table-responsive"><table class="table table-sn mb-0">
+      <thead><tr><th>Item</th><th>To</th><th>Dates</th><th>Status</th></tr></thead>
+      <tbody>{% for r in lent %}<tr>
+        <td><a href="{% url 'bookings:detail' r.pk %}" class="text-decoration-none">{{ r.item.title }}</a></td>
+        <td>{{ r.borrower.username }}</td><td>{{ r.start_date|date:"d M" }} &ndash; {{ r.end_date|date:"d M Y" }}</td>
+        <td><span class="badge text-bg-{{ r.status|status_color }}">{{ r.get_status_display }}</span></td></tr>
+      {% empty %}<tr><td colspan="4" class="text-center text-muted py-3">No finished lendings.</td></tr>{% endfor %}</tbody>
+    </table></div></div>
+  </div>
+</div>
+{% endblock %}

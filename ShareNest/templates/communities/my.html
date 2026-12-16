@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load sharenest_tags %}
+{% block title %}My communities{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">My communities</h3>
+  <a href="{% url 'communities:list' %}" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> Find more</a>
+</div>
+<div class="card"><div class="table-responsive">
+<table class="table table-sn mb-0">
+  <thead><tr><th>Community</th><th>Manager</th><th>Status</th><th>Requested</th><th></th></tr></thead>
+  <tbody>
+  {% for m in memberships %}
+    <tr>
+      <td><a href="{% url 'communities:detail' m.community.pk %}">{{ m.community.name }}</a></td>
+      <td>{{ m.community.manager.get_full_name|default:m.community.manager.username|default:"-" }}</td>
+      <td><span class="badge text-bg-{{ m.status|status_color }}">{{ m.get_status_display }}</span></td>
+      <td>{{ m.requested_at|date:"d M Y" }}</td>
+      <td class="text-end">
+        {% if m.status == 'approved' and m.community.manager_id != user.id %}
+        <form method="post" action="{% url 'communities:leave' m.community.pk %}" onsubmit="return confirm('Leave this community?')">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary">Leave</button></form>
+        {% endif %}
+      </td>
+    </tr>
+  {% empty %}<tr><td colspan="5" class="text-center text-muted py-4">You haven't joined any community yet.</td></tr>{% endfor %}
+  </tbody>
+</table></div></div>
+{% endblock %}

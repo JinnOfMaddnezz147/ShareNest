@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load sharenest_tags %}
+{% block title %}My transactions{% endblock %}
+{% block content %}
+<h3 class="mb-3">My transactions <small class="text-muted fs-6">(simulated)</small></h3>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card stat-card"><div class="card-body"><div class="stat-number">{{ paid|money }}</div><div class="small text-muted">Paid (fees + deposits)</div></div></div></div>
+  <div class="col-md-4"><div class="card stat-card"><div class="card-body"><div class="stat-number">{{ refunded|money }}</div><div class="small text-muted">Refunded to me</div></div></div></div>
+  <div class="col-md-4"><div class="card stat-card"><div class="card-body"><div class="stat-number">{{ received|money }}</div><div class="small text-muted">Earned as a lender</div></div></div></div>
+</div>
+<div class="card"><div class="table-responsive"><table class="table table-sn mb-0">
+  <thead><tr><th>Reference</th><th>Date</th><th>Type</th><th>Item</th><th class="text-end">Amount</th></tr></thead>
+  <tbody>
+  {% for t in txns %}<tr>
+    <td><code>{{ t.reference }}</code></td><td>{{ t.created_at|date:"d M Y, H:i" }}</td><td>{{ t.get_kind_display }}</td>
+    <td><a href="{% url 'bookings:detail' t.request.pk %}" class="text-decoration-none">{{ t.request.item.title }}</a></td>
+    <td class="text-end fw-semibold {% if t.is_credit_to_user %}text-success{% else %}text-danger{% endif %}">{% if t.is_credit_to_user %}+{% else %}-{% endif %}{{ t.amount|money }}</td>
+  </tr>{% empty %}<tr><td colspan="5" class="text-center text-muted py-4">No transactions yet.</td></tr>{% endfor %}
+  </tbody></table></div></div>
+{% endblock %}

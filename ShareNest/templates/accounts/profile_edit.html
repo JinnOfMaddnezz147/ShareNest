@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Edit profile{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-8 col-lg-6">
+  <div class="card"><div class="card-body p-4">
+    <h4 class="mb-3">Edit profile</h4>
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+      {% with form=user_form %}{% include 'partials/form_fields.html' %}{% endwith %}
+      {% with form=profile_form %}{% include 'partials/form_fields.html' %}{% endwith %}
+      <button class="btn btn-primary" type="submit">Save changes</button>
+      <a href="{% url 'accounts:profile' %}" class="btn btn-link">Cancel</a>
+    </form>
+  </div></div>
+</div></div>
+{% endblock %}

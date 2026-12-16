@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% load sharenest_tags %}
+{% block title %}Booking #{{ req.pk }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h3 class="mb-0">Booking #{{ req.pk }}
+    <span class="badge text-bg-{{ req.status|status_color }} fs-6 align-middle">{{ req.get_status_display }}</span>
+    {% if req.is_overdue %}<span class="badge text-bg-danger fs-6 align-middle">Overdue</span>{% endif %}</h3>
+  <a href="{% if is_owner %}{% url 'bookings:incoming' %}{% else %}{% url 'bookings:mine' %}{% endif %}" class="btn btn-link">&larr; Back to list</a>
+</div>
+
+<div class="timeline mb-4">
+  {% for label, state in req.progress_steps %}<div class="step {{ state }}">{% if state == 'done' %}<i class="bi bi-check-circle-fill"></i>{% elif state == 'failed' %}<i class="bi bi-x-circle-fill"></i>{% endif %} {{ label }}</div>{% endfor %}
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card mb-3"><div class="card-body">
+      <div class="d-flex gap-3">
+        {% if req.item.image %}<img src="{{ req.item.image.url }}" style="width:96px;height:96px;object-fit:cover" class="rounded" alt="">{% endif %}
+        <div>
+          <h5 class="mb-1"><a href="{% url 'items:detail' req.item.pk %}" class="text-decoration-none">{{ req.item.title }}</a></h5>
+          <div class="small text-muted">Owner: <a href="{% url 'accounts:public_profile' req.item.owner.pk %}">{{ req.item.owner.get_full_name|default:req.item.owner.username }}</a>
+            &middot; Borrower: <a href="{% url 'accounts:public_profile' req.borrower.pk %}">{{ req.borrower.get_full_name|default:req.borrower.username }}</a></div>
+          <div class="mt-2"><i class="bi bi-calendar-range text-primary"></i> {{ req.start_date|date:"D, d M Y" }} &rarr; {{ req.end_date|date:"D, d M Y" }} ({{ req.days }} day{{ req.days|pluralize }})</div>
+        </div>
+      </div>
+      {% if req.message %}<hr><div class="small text-muted">Borrower's message</div><div>{{ req.message }}</div>{% endif %}
+      {% if req.owner_note %}<hr><div class="small text-muted">Owner's note</div><div>{{ req.owner_note }}</div>{% endif %}
+      {% if req.return_condition %}<hr><div class="small text-muted">Return check</div>
+        <div><span class="badge text-bg-{% if req.return_condition == 'good' %}success{% else %}danger{% endif %}">{{ req.get_return_condition_display }}</span> {{ req.return_note }}</div>{% endif %}
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h6>Dates &amp; history</h6>
+      <ul class="small mb-0">
+        <li>Requested: {{ req.created_at|date:"d M Y, H:i" }}</li>
+        {% if req.decided_at %}<li>Owner decision: {{ req.decided_at|date:"d M Y, H:i" }}</li>{% endif %}
+        {% if req.paid_at %}<li>Paid (simulated): {{ req.paid_at|date:"d M Y, H:i" }}</li>{% endif %}
+        {% if req.handed_over_at %}<li>Handed over: {{ req.handed_over_at|date:"d M Y, H:i" }}</li>{% endif %}
+        {% if req.return_marked_at %}<li>Marked returned: {{ req.return_marked_at|date:"d M Y, H:i" }}</li>{% endif %}
+        {% if req.completed_at %}<li>Completed: {{ req.completed_at|date:"d M Y, H:i" }}</li>{% endif %}
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card mb-3"><div class="card-body">
+      <h6 class="text-muted text-uppercase small">Payment summary</h6>
+      <div class="d-flex justify-content-between"><span>Borrowing fee</span><span>{{ req.fee_total|money }}</span></div>
+      <div class="d-flex justify-content-between"><span>Refundable deposit</span><span>{{ req.deposit_amount|money }}</span></div>
+      <hr class="my-2">
+      <div class="d-flex justify-content-between fw-bold"><span>Borrower pays</span><span>{{ req.amount_to_pay|money }}</span></div>
+      {% if req.fee_total %}
+        <div class="small text-muted mt-2">Platform commission ({{ COMMISSION_PERCENT }}% of fee): {{ req.commission_amount|money }}<br>Owner receives: {{ req.owner_earning|money }}</div>
+      {% endif %}
+      {% if not req.needs_payment %}<div class="small text-success mt-2"><i class="bi bi-gift"></i> Free borrowing &ndash; no payment needed.</div>{% endif %}
+    </div></div>
+
+    <div class="card mb-3 border-primary"><div class="card-body">
+      <h6 class="text-uppercase small text-primary">What's next</h6>
+
+      {% if req.status == 'pending' %}
+        {% if is_owner %}
+          <form method="post" action="{% url 'bookings:decide' req.pk 'approve' %}">{% csrf_token %}
+            <textarea class="form-control mb-2" name="owner_note" rows="2" placeholder="Optional note (pickup place, time...)"></textarea>
+            <button class="btn btn-success">Accept request</button>
+            <button class="btn btn-outline-danger" formaction="{% url 'bookings:decide' req.pk 'reject' %}">Reject</button>
+          </form>
+        {% else %}<p class="small mb-2">Waiting for the owner to accept or reject.</p>{% endif %}
+
+      {% elif req.status == 'approved' %}
+        {% if is_borrower %}
+          {% if req.needs_payment %}<p class="small">Approved! Complete the simulated payment of <strong>{{ req.amount_to_pay|money }}</strong>.</p>
+            <a href="{% url 'bookings:pay' req.pk %}" class="btn btn-warning">Pay now</a>
+          {% else %}<p class="small mb-0">Approved! It's free &ndash; arrange the pickup with the owner.</p>{% endif %}
+        {% else %}
+          {% if req.needs_payment %}<p class="small mb-0">Waiting for the borrower to pay.</p>
+          {% else %}<p class="small">Free borrowing &ndash; hand the item over when the borrower collects it.</p>
+            <form method="post" action="{% url 'bookings:hand_over' req.pk %}">{% csrf_token %}<button class="btn btn-primary">Confirm handover</button></form>{% endif %}
+        {% endif %}
+
+      {% elif req.status == 'paid' %}
+        {% if is_owner %}<p class="small">The borrower has paid. Give them the item, then confirm.</p>
+          <form method="post" action="{% url 'bookings:hand_over' req.pk %}">{% csrf_token %}<button class="btn btn-primary">Confirm handover</button></form>
+        {% else %}<p class="small mb-0">Payment received. Collect the item from the owner.</p>{% endif %}
+
+      {% elif req.status == 'borrowed' %}
+        {% if is_borrower %}<p class="small">Return the item by <strong>{{ req.end_date|date:"d M Y" }}</strong>, then mark it returned.</p>
+          <form method="post" action="{% url 'bookings:mark_returned' req.pk %}">{% csrf_token %}<button class="btn btn-primary">I have returned the item</button></form>
+        {% else %}<p class="small mb-0">The item is with the borrower until {{ req.end_date|date:"d M Y" }}.</p>{% endif %}
+
+      {% elif req.status == 'return_pending' %}
+        {% if is_owner %}
+          <p class="small">The borrower says the item is back. Check it and settle the booking.</p>
+          <form method="post" action="{% url 'bookings:confirm_return' req.pk %}">{% csrf_token %}
+            {% with form=return_form %}{% include 'partials/form_fields.html' %}{% endwith %}
+            <button class="btn btn-success">Confirm return</button>
+          </form>
+        {% else %}<p class="small mb-0">Waiting for the owner to confirm the item's condition.</p>{% endif %}
+
+      {% elif req.status == 'completed' %}
+        <p class="small"><i class="bi bi-check-circle text-success"></i> Completed.
+          {% if req.deposit_amount %}{% if req.return_condition == 'good' %}Deposit refunded to the borrower.{% else %}Deposit paid to the owner because of damage.{% endif %}{% endif %}</p>
+        {% if can_review %}<a href="{% url 'feedback:review' req.pk %}" class="btn btn-primary btn-sm"><i class="bi bi-star"></i> Rate {{ other_party.username }}</a>
+        {% elif my_review %}<p class="small mb-0">Your review: {{ my_review.rating|stars }}</p>{% endif %}
+
+      {% elif req.status == 'rejected' %}<p class="small mb-0">This request was rejected.</p>
+      {% elif req.status == 'cancelled' %}<p class="small mb-0">This booking was cancelled.</p>{% endif %}
+
+      {% if is_borrower and req.status == 'pending' or is_borrower and req.status == 'approved' or is_borrower and req.status == 'paid' %}
+        <hr>
+        <form method="post" action="{% url 'bookings:cancel' req.pk %}" onsubmit="return confirm('Cancel this booking?')">{% csrf_token %}
+          <button class="btn btn-sm btn-outline-secondary">Cancel booking</button></form>
+      {% endif %}
+    </div></div>
+
+    {% if transactions %}
+    <div class="card mb-3"><div class="card-body">
+      <h6 class="text-muted text-uppercase small">Transactions (simulated)</h6>
+      {% for t in transactions %}
+        <div class="d-flex justify-content-between small border-bottom py-1">
+          <span>{{ t.get_kind_display }}<br><span class="text-muted">{{ t.reference }} &middot; {{ t.created_at|date:"d M, H:i" }}</span></span>
+          <strong>{{ t.amount|money }}</strong>
+        </div>
+      {% endfor %}
+    </div></div>
+    {% endif %}
+
+    <a class="small text-danger text-decoration-none" href="{% url 'feedback:complaint_new' %}?request={{ req.pk }}"><i class="bi bi-flag"></i> Report a problem with this booking</a>
+  </div>
+</div>
+{% endblock %}
