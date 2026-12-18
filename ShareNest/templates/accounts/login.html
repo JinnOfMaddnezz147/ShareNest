@@ -11,7 +11,8 @@
       <input type="hidden" name="next" value="{{ next }}">
       <button class="btn btn-primary w-100" type="submit">Log in</button>
     </form>
-    <p class="small text-center mt-3 mb-0">New here? <a href="{% url 'accounts:register' %}">Create an account</a></p>
+    <p class="small text-center mt-3 mb-1"><a href="{% url 'accounts:password_reset' %}">Forgot password?</a></p>
+    <p class="small text-center mb-0">New here? <a href="{% url 'accounts:register' %}">Create an account</a></p>
   </div></div>
   <div class="card mt-3 bg-primary-soft border-0"><div class="card-body small">
     <strong>Demo logins</strong> (password <code>demo1234</code>):<br>

@@ -62,6 +62,9 @@ class Complaint(models.Model):
         "communities.Community", null=True, blank=True, on_delete=models.SET_NULL, related_name="complaints"
     )
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default=OPEN)
+    manager_note = models.TextField(
+        blank=True, help_text="Comment from the Community Manager who handles the tagged community."
+    )
     admin_response = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

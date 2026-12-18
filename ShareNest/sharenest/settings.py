@@ -92,3 +92,6 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # borrowing (security deposits are never charged commission).
 COMMISSION_RATE = Decimal("0.10")
 CURRENCY_SYMBOL = "₹"
+
+# Demo: password-reset emails are printed in the console.
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"

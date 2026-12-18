@@ -12,10 +12,13 @@ python manage.py seed_demo --reset      # fills the database with demo data
 python manage.py runserver
 ```
 
-Open <http://127.0.0.1:8000/>. (A ready-made `db.sqlite3` with demo data is already included, so
-`python manage.py runserver` alone also works.) Bootstrap is bundled in `static/vendor`, so it runs **offline**.
+Open <http://127.0.0.1:8000/>. A ready-made `db.sqlite3` (demo data) and the sample item photos in `media/` are included, so everything works immediately. Anything you add or change is saved in that same database next to the demo data; `migrate` and `seed_demo` never delete it (`seed_demo --reset` is the only command that wipes it). Bootstrap is bundled in `static/vendor`, so it runs **offline**.
 
 Run the automated tests: `python manage.py test core`
+
+To reload the demo data into a fresh/empty database: `python manage.py loaddata core/demo_data.json` (photos come from `media/`).
+
+Forgot-password emails are printed in the terminal running `runserver` (console email backend, demo only).
 
 ## 2. Demo logins (password for all: `demo1234`)
 

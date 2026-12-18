@@ -108,9 +108,14 @@ def detail(request, pk):
 @login_required
 @require_POST
 def cancel(request, pk):
-    req = _get_party_request(request, pk, as_owner=False)
-    _run(request, services.cancel, req, success="Booking cancelled." + (
-        " The amount you paid has been refunded (simulated)." if req.status == BorrowRequest.PAID else ""))
+    req = _get_party_request(request, pk)
+    by_owner = req.item.owner_id == request.user.id
+    if not by_owner and req.borrower_id != request.user.id:
+        raise Http404()  # administrators can look but not cancel
+    note = " The amount you paid has been refunded (simulated)." if req.status == BorrowRequest.PAID else ""
+    if by_owner:
+        note = " The dates are free for other borrowers again."
+    _run(request, services.cancel, req, by_owner, success="Booking cancelled." + note)
     return redirect("bookings:detail", pk=pk)
 
 
@@ -219,7 +224,9 @@ def my_transactions(request):
     received = (
         txns.filter(kind__in=[Transaction.OWNER_PAYOUT, Transaction.DEPOSIT_FORFEIT]).aggregate(t=Sum("amount"))["t"] or 0
     )
-    refunded = txns.filter(kind=Transaction.DEPOSIT_REFUND).aggregate(t=Sum("amount"))["t"] or 0
+    refunded = (
+        txns.filter(kind__in=[Transaction.DEPOSIT_REFUND, Transaction.BOOKING_REFUND]).aggregate(t=Sum("amount"))["t"] or 0
+    )
     return render(
         request,
         "bookings/transactions.html",

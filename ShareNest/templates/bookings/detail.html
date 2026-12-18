@@ -6,7 +6,7 @@
   <h3 class="mb-0">Booking #{{ req.pk }}
     <span class="badge text-bg-{{ req.status|status_color }} fs-6 align-middle">{{ req.get_status_display }}</span>
     {% if req.is_overdue %}<span class="badge text-bg-danger fs-6 align-middle">Overdue</span>{% endif %}</h3>
-  <a href="{% if is_owner %}{% url 'bookings:incoming' %}{% else %}{% url 'bookings:mine' %}{% endif %}" class="btn btn-link">&larr; Back to list</a>
+  <a href="{% if user.is_staff %}{% url 'dashboard:admin_bookings' %}{% elif is_owner %}{% url 'bookings:incoming' %}{% else %}{% url 'bookings:mine' %}{% endif %}" class="btn btn-link">&larr; Back to list</a>
 </div>
 
 <div class="timeline mb-4">
@@ -112,6 +112,11 @@
         <hr>
         <form method="post" action="{% url 'bookings:cancel' req.pk %}" onsubmit="return confirm('Cancel this booking?')">{% csrf_token %}
           <button class="btn btn-sm btn-outline-secondary">Cancel booking</button></form>
+      {% elif is_owner and req.status == 'approved' %}
+        <hr>
+        <p class="small text-muted mb-2">Borrower not responding? You can cancel an approved booking that has not been paid, which frees the dates.</p>
+        <form method="post" action="{% url 'bookings:cancel' req.pk %}" onsubmit="return confirm('Cancel this approved booking and free the dates?')">{% csrf_token %}
+          <button class="btn btn-sm btn-outline-danger">Cancel unpaid booking</button></form>
       {% endif %}
     </div></div>
 

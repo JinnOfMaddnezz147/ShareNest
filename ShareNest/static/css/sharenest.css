@@ -141,3 +141,226 @@ table.table-sn td { vertical-align: middle; }
 .footer-sn { background: #fff; border-top: 1px solid #e8e2d6; color: #6b786f; font-size: .9rem; }
 .bar { height: .55rem; border-radius: 1rem; background: var(--sn-green); min-width: 2px; }
 .bar-track { background: #efece4; border-radius: 1rem; }
+
+/* Soft translucent surfaces across page content; navbar and footer stay opaque. */
+body {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(122, 174, 143, .12), transparent 34rem),
+    radial-gradient(ellipse at 92% 38%, rgba(221, 196, 151, .16), transparent 30rem),
+    var(--sn-sand);
+}
+
+main.container {
+  position: relative;
+}
+
+main .card {
+  background-color: rgba(255, 255, 255, .78);
+  border-color: rgba(226, 221, 209, .82);
+  box-shadow: 0 8px 24px rgba(31, 45, 39, .045);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+main .alert {
+  background-color: rgba(255, 255, 255, .72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+main .table-responsive,
+main .timeline,
+main .bar-track {
+  background-color: rgba(255, 255, 255, .52);
+}
+
+main h4 {
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--sn-ink);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  main .card,
+  main .alert {
+    background-color: #fff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Stronger glass treatment for the site content. Header and footer are untouched. */
+body {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(86, 151, 111, .20), transparent 36rem),
+    radial-gradient(ellipse at 92% 40%, rgba(216, 181, 124, .22), transparent 34rem),
+    linear-gradient(180deg, #f4f7f2 0%, #faf7f2 52%, #f2f5f0 100%);
+  background-attachment: fixed;
+}
+
+main.container {
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+  padding: 1.5rem !important;
+  border: 1px solid rgba(255, 255, 255, .76);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, .32);
+  box-shadow: 0 18px 50px rgba(31, 45, 39, .07);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+main .card {
+  background: rgba(255, 255, 255, .68);
+  border-color: rgba(218, 226, 216, .9);
+  box-shadow: 0 8px 24px rgba(31, 45, 39, .07);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+main .stat-card {
+  background: rgba(255, 255, 255, .78);
+}
+
+main .alert {
+  background-color: rgba(255, 255, 255, .72);
+  border-color: rgba(218, 226, 216, .8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+main .card-hover:hover {
+  background: rgba(255, 255, 255, .88);
+  box-shadow: 0 14px 32px rgba(31, 45, 39, .12);
+}
+
+@media (max-width: 575.98px) {
+  main.container {
+    padding: 1rem !important;
+    border-radius: 1rem;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  main.container,
+  main .card,
+  main .alert {
+    background: #fff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* ShareNest palette for the fixed site chrome */
+:root {
+  --sn-sage-glass: rgba(239, 247, 241, .88);
+  --sn-forest-glass: rgba(31, 82, 59, .94);
+  --sn-cream-line: rgba(255, 255, 255, .34);
+}
+
+.navbar-sn {
+  background: var(--sn-sage-glass);
+  border-bottom: 1px solid rgba(47, 125, 91, .16);
+  box-shadow: 0 6px 22px rgba(31, 45, 39, .055);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+
+.navbar-sn .navbar-brand {
+  color: var(--sn-green-dark);
+}
+
+.navbar-sn .nav-link {
+  color: #334a3d;
+  border-radius: .55rem;
+  transition: background-color .18s ease, color .18s ease;
+}
+
+.navbar-sn .nav-link:hover,
+.navbar-sn .nav-link.active {
+  color: var(--sn-green-dark);
+  background: rgba(47, 125, 91, .09);
+}
+
+.navbar-sn .navbar-toggler {
+  border-color: rgba(35, 98, 71, .25);
+}
+
+.navbar-sn .navbar-toggler:focus {
+  box-shadow: 0 0 0 .2rem rgba(47, 125, 91, .18);
+}
+
+.footer-sn {
+  background: var(--sn-forest-glass);
+  border-top: 1px solid rgba(255, 255, 255, .18);
+  color: rgba(248, 250, 246, .84);
+  box-shadow: 0 -8px 28px rgba(31, 45, 39, .07);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+}
+
+.footer-sn .text-primary,
+.footer-sn i {
+  color: #b9dfc8 !important;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .navbar-sn { background: #eff7f1; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .footer-sn { background: var(--sn-green-dark); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+/* Current project palette: terracotta, warm sand, and charcoal */
+:root {
+  --sn-green: #b85f45;
+  --sn-green-dark: #81402f;
+  --sn-green-soft: #f2ddd2;
+  --sn-sand: #f8f1e8;
+  --sn-ink: #302a27;
+  --bs-primary: #b85f45;
+  --bs-primary-rgb: 184, 95, 69;
+  --bs-link-color: #81402f;
+  --bs-link-color-rgb: 129, 64, 47;
+  --bs-link-hover-color: #653122;
+  --bs-body-bg: #f8f1e8;
+  --bs-body-color: #302a27;
+}
+
+.btn-primary { --bs-btn-bg: #b85f45; --bs-btn-border-color: #b85f45; --bs-btn-hover-bg: #984a36; --bs-btn-hover-border-color: #984a36; --bs-btn-active-bg: #81402f; --bs-btn-active-border-color: #81402f; --bs-btn-disabled-bg: #b85f45; --bs-btn-disabled-border-color: #b85f45; }
+.btn-outline-primary { --bs-btn-color: #984a36; --bs-btn-border-color: #b85f45; --bs-btn-hover-bg: #b85f45; --bs-btn-hover-border-color: #b85f45; --bs-btn-active-bg: #81402f; --bs-btn-active-border-color: #81402f; }
+.text-primary { color: #a9513b !important; }
+.bg-primary { background-color: #b85f45 !important; }
+.bg-primary-soft { background-color: #f2ddd2; }
+.badge.text-bg-primary { background-color: #b85f45 !important; }
+.form-check-input:checked { background-color: #b85f45; border-color: #b85f45; }
+.form-control:focus, .form-select:focus { border-color: #cf9077; box-shadow: 0 0 0 .2rem rgba(184, 95, 69, .2); }
+.hero { background: radial-gradient(1200px 400px at 85% -20%, rgba(255,255,255,.2), transparent 60%), linear-gradient(135deg,#bb674d 0%,#87432f 100%); }
+.stat-card .stat-number, .price-tag { color: #81402f; }
+.stat-card .stat-icon, .item-thumb-empty, .detail-img-empty { background-color: #f2ddd2; color: #a9513b; }
+.nav-pills .nav-link { color: #81402f; }
+.nav-pills .nav-link:hover { background: #f2ddd2; }
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link { background-color: #b85f45; color: #fff; }
+.pagination { --bs-pagination-color:#81402f; --bs-pagination-hover-color:#81402f; --bs-pagination-hover-bg:#f2ddd2; --bs-pagination-focus-color:#81402f; --bs-pagination-focus-bg:#f2ddd2; --bs-pagination-active-bg:#b85f45; --bs-pagination-active-border-color:#b85f45; --bs-pagination-focus-box-shadow:0 0 0 .2rem rgba(184,95,69,.2); }
+.dropdown-item:active { background-color: #b85f45; }
+
+body {
+  background: radial-gradient(ellipse at 8% 12%, rgba(184,95,69,.16), transparent 36rem), radial-gradient(ellipse at 92% 40%, rgba(208,170,124,.22), transparent 34rem), linear-gradient(180deg,#f7eee4 0%,#fbf7f1 52%,#f2e7db 100%);
+  background-attachment: fixed;
+}
+.navbar-sn { background: rgba(244,226,211,.9); border-bottom: 1px solid rgba(129,64,47,.2); box-shadow: 0 6px 22px rgba(48,42,39,.06); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); }
+.navbar-sn .navbar-brand, .navbar-sn .nav-link, .navbar-sn .nav-link:hover, .navbar-sn .nav-link.active { color: #653c30; }
+.navbar-sn .navbar-brand i { color: #b85f45; }
+.navbar-sn .nav-link:hover, .navbar-sn .nav-link.active { background: rgba(184,95,69,.1); }
+.navbar-sn .navbar-toggler { border-color: rgba(129,64,47,.28); }
+.navbar-sn .navbar-toggler:focus { box-shadow: 0 0 0 .2rem rgba(184,95,69,.2); }
+.footer-sn { background: rgba(101,60,48,.94); border-top: 1px solid rgba(255,255,255,.2); color: rgba(255,248,239,.86); box-shadow: 0 -8px 28px rgba(48,42,39,.08); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.footer-sn .text-primary, .footer-sn i { color: #f0b89d !important; }
+main .card { background: rgba(255,250,244,.74); border-color: rgba(223,204,187,.9); }
+main .stat-card { background: rgba(255,250,244,.84); }
+main .alert { background: rgba(255,250,244,.82); }
+
+@media (prefers-reduced-transparency: reduce) {
+  .navbar-sn { background: #f4e2d3; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .footer-sn { background: #653c30; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  main .card, main .alert { background: #fffaf4; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Edit category{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-5"><div class="card"><div class="card-body p-4">
+  <h5>Edit category: {{ category.name }}</h5>
+  <form method="post" novalidate>{% csrf_token %}{% include 'partials/form_fields.html' %}
+    <button class="btn btn-primary">Save</button> <a href="{% url 'dashboard:admin_categories' %}" class="btn btn-link">Cancel</a></form>
+</div></div></div></div>
+{% endblock %}

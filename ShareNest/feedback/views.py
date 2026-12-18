@@ -1,13 +1,15 @@
 from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
+from django.db.models import Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 
 from bookings.models import BorrowRequest
-from items.models import Item
+from communities.utils import user_communities
+from items.utils import visible_items
 
-from .forms import ComplaintForm, ReviewForm
+from .forms import ComplaintForm, ManagerComplaintForm, ReviewForm
 from .models import Complaint, Review
 
 User = get_user_model()
@@ -43,38 +45,44 @@ def review_create(request, request_id):
 @login_required
 def complaint_create(request):
     initial = {}
-    item = request_obj = against = None
+    extra_user = None
     if request.GET.get("item"):
-        item = Item.objects.filter(pk=request.GET["item"]).first()
+        item = visible_items(request.user).filter(pk=request.GET["item"]).first()
         if item:
-            initial.update(category="item", subject=f"Issue with item: {item.title}")
-            against = item.owner
+            initial.update(item=item.pk, category="item", subject=f"Issue with item: {item.title}", against_user=item.owner_id)
     if request.GET.get("request"):
-        request_obj = BorrowRequest.objects.filter(pk=request.GET["request"]).first()
-        if request_obj and request.user.id in (request_obj.borrower_id, request_obj.item.owner_id):
-            item = request_obj.item
-            against = request_obj.item.owner if request_obj.borrower_id == request.user.id else request_obj.borrower
-            initial.update(category="return", subject=f"Issue with booking #{request_obj.pk} ({item.title})")
-        else:
-            request_obj = None
+        req = (
+            BorrowRequest.objects.select_related("item", "item__owner", "borrower")
+            .filter(pk=request.GET["request"])
+            .filter(Q(borrower=request.user) | Q(item__owner=request.user))
+            .first()
+        )
+        if req:
+            counterparty = req.item.owner if req.borrower_id == request.user.id else req.borrower
+            initial.update(
+                request=req.pk, item=req.item_id, against_user=counterparty.pk, category="return",
+                subject=f"Issue with booking #{req.pk} ({req.item.title})",
+            )
+            shared = user_communities(request.user).filter(pk__in=req.item.communities.values("pk")).first()
+            if shared:
+                initial["community"] = shared.pk
     if request.GET.get("user"):
-        against = User.objects.filter(pk=request.GET["user"], is_active=True).first() or against
-        if against and not item:
-            initial.update(category="user", subject=f"Issue with member {against.username}")
-    if against == request.user:
-        against = None
+        extra_user = User.objects.filter(pk=request.GET["user"], is_active=True).exclude(pk=request.user.pk).first()
+        if extra_user:
+            initial["against_user"] = extra_user.pk
+            if "category" not in initial:
+                initial.update(category="user", subject=f"Issue with member {extra_user.username}")
 
-    form = ComplaintForm(request.POST or None, initial=initial, user=request.user)
+    form = ComplaintForm(request.POST or None, initial=initial, user=request.user, extra_user=extra_user)
     if request.method == "POST" and form.is_valid():
         complaint = form.save(commit=False)
         complaint.complainant = request.user
-        complaint.against_user = against
-        complaint.item = item
-        complaint.request = request_obj
+        if form.cleaned_data.get("community"):
+            complaint.community = form.cleaned_data["community"]
         complaint.save()
         messages.success(request, "Your complaint has been submitted. The administrator will review it.")
         return redirect("feedback:complaint_detail", pk=complaint.pk)
-    return render(request, "feedback/complaint_form.html", {"form": form, "against": against, "item": item, "request_obj": request_obj})
+    return render(request, "feedback/complaint_form.html", {"form": form})
 
 
 @login_required
@@ -85,8 +93,23 @@ def my_complaints(request):
 
 @login_required
 def complaint_detail(request, pk):
-    complaint = get_object_or_404(Complaint.objects.select_related("complainant", "against_user", "item", "community"), pk=pk)
-    is_manager = complaint.community_id and complaint.community.manager_id == request.user.id
+    complaint = get_object_or_404(
+        Complaint.objects.select_related("complainant", "against_user", "item", "request", "community"), pk=pk
+    )
+    is_manager = bool(complaint.community_id and complaint.community.manager_id == request.user.id)
     if not (complaint.complainant_id == request.user.id or request.user.is_staff or is_manager):
         raise Http404()
-    return render(request, "feedback/complaint_detail.html", {"complaint": complaint})
+    manager_form = None
+    if is_manager and not request.user.is_staff and complaint.complainant_id != request.user.id:
+        if complaint.status in (Complaint.CLOSED,):
+            manager_form = None
+        else:
+            manager_form = ManagerComplaintForm(
+                request.POST or None, instance=complaint,
+                initial={"status": complaint.status if complaint.status in ("in_review", "resolved") else "in_review"},
+            )
+            if request.method == "POST" and manager_form.is_valid():
+                manager_form.save()
+                messages.success(request, "Complaint updated.")
+                return redirect("feedback:complaint_detail", pk=complaint.pk)
+    return render(request, "feedback/complaint_detail.html", {"complaint": complaint, "manager_form": manager_form})

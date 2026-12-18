@@ -8,6 +8,7 @@ urlpatterns = [
     # Community manager
     path("manager/", views.manager_home, name="manager_home"),
     path("manager/community/<int:pk>/", views.manager_community, name="manager_community"),
+    path("manager/community/<int:pk>/item/<int:item_id>/unlink/", views.manager_item_unlink, name="manager_item_unlink"),
     path("manager/membership/<int:pk>/<str:action>/", views.membership_action, name="membership_action"),
     # Administrator
     path("admin-panel/", views.admin_home, name="admin_home"),
@@ -23,4 +24,6 @@ urlpatterns = [
     path("admin-panel/complaints/", views.admin_complaints, name="admin_complaints"),
     path("admin-panel/complaints/<int:pk>/", views.admin_complaint_detail, name="admin_complaint_detail"),
     path("admin-panel/categories/", views.admin_categories, name="admin_categories"),
+    path("admin-panel/categories/<int:pk>/edit/", views.admin_category_edit, name="admin_category_edit"),
+    path("admin-panel/categories/<int:pk>/delete/", views.admin_category_delete, name="admin_category_delete"),
 ]

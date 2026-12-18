@@ -1,0 +1,1710 @@
+[
+{
+ "model": "auth.user",
+ "fields": {
+  "password": "pbkdf2_sha256$1000000$QYKbjQl71nPfO8Ei9dikIE$JBeAEj5wGjN7F2GJ1LzUizkd2QkWSotsE8Tnyfkig7o=",
+  "last_login": null,
+  "is_superuser": true,
+  "username": "admin",
+  "first_name": "Site",
+  "last_name": "Admin",
+  "email": "admin@sharenest.local",
+  "is_staff": true,
+  "is_active": true,
+  "date_joined": "2026-12-17T09:23:53.324Z",
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "auth.user",
+ "fields": {
+  "password": "pbkdf2_sha256$1000000$qgawEElbpx4fDRtMfVL3Bq$+2DP1oMy34PBrnASPXamFBAE8gzhCNTJBb91kRXtj7A=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "anita",
+  "first_name": "Anita",
+  "last_name": "Menon",
+  "email": "anita@example.com",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-12-17T09:23:53.458Z",
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "auth.user",
+ "fields": {
+  "password": "pbkdf2_sha256$1000000$KyFSxcuIr194oIylnzZjA3$LEYhJrcbbO8KJsajlugJR4CxIEadTAclMmYZmND9qxc=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "rahul",
+  "first_name": "Rahul",
+  "last_name": "Nair",
+  "email": "rahul@example.com",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-12-17T09:23:53.590Z",
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "auth.user",
+ "fields": {
+  "password": "pbkdf2_sha256$1000000$PLm9ZsHsDYTOMcaLhSOnbr$TclCJc1/d2aMQkSetksTY7XKcoLlc7NXLbO4D3n7rEY=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "meera",
+  "first_name": "Meera",
+  "last_name": "Pillai",
+  "email": "meera@example.com",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-12-17T09:23:53.724Z",
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "auth.user",
+ "fields": {
+  "password": "pbkdf2_sha256$1000000$1QcsVy99DDFqKezy7IcJZR$UBCe1Xn46gI4uFx1V5mysijhDEx+yn+vBm2zK7YnXjI=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "joseph",
+  "first_name": "Joseph",
+  "last_name": "Mathew",
+  "email": "joseph@example.com",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-12-17T09:23:53.856Z",
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "auth.user",
+ "fields": {
+  "password": "pbkdf2_sha256$1000000$kswahX7OstL3S4LkRvKObp$V/tXvLw4Hjxch0OwGVLyckQzfkMRiOXenLW/VAPMJPY=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "priya",
+  "first_name": "Priya",
+  "last_name": "Raj",
+  "email": "priya@example.com",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-12-17T09:23:53.990Z",
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "auth.user",
+ "fields": {
+  "password": "pbkdf2_sha256$1000000$x7jZAnuvldyso449hZ9r8b$t3A65mSBm2udTVSsDXh8mi0ga6ylN1nwEb06hMmwDnY=",
+  "last_login": null,
+  "is_superuser": false,
+  "username": "arun",
+  "first_name": "Arun",
+  "last_name": "Kumar",
+  "email": "arun@example.com",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-12-17T09:23:54.124Z",
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "accounts.profile",
+ "pk": 1,
+ "fields": {
+  "user": [
+   "admin"
+  ],
+  "phone": "",
+  "address": "",
+  "bio": "",
+  "avatar": ""
+ }
+},
+{
+ "model": "accounts.profile",
+ "pk": 2,
+ "fields": {
+  "user": [
+   "anita"
+  ],
+  "phone": "9847000001",
+  "address": "Lakeview Residency, Kochi",
+  "bio": "Block secretary. Happy to help neighbours share things.",
+  "avatar": ""
+ }
+},
+{
+ "model": "accounts.profile",
+ "pk": 3,
+ "fields": {
+  "user": [
+   "rahul"
+  ],
+  "phone": "9847000002",
+  "address": "Lakeview Residency, Flat 4B",
+  "bio": "DIY enthusiast with way too many tools.",
+  "avatar": ""
+ }
+},
+{
+ "model": "accounts.profile",
+ "pk": 4,
+ "fields": {
+  "user": [
+   "meera"
+  ],
+  "phone": "9847000003",
+  "address": "Lakeview Residency, Flat 2A",
+  "bio": "Book lover and weekend baker.",
+  "avatar": ""
+ }
+},
+{
+ "model": "accounts.profile",
+ "pk": 5,
+ "fields": {
+  "user": [
+   "joseph"
+  ],
+  "phone": "9847000004",
+  "address": "St. Thomas College Road",
+  "bio": "Photographer and trekker. Gear is meant to be used.",
+  "avatar": ""
+ }
+},
+{
+ "model": "accounts.profile",
+ "pk": 6,
+ "fields": {
+  "user": [
+   "priya"
+  ],
+  "phone": "9847000005",
+  "address": "Kakkanad",
+  "bio": "Moving homes soon, borrowing a lot!",
+  "avatar": ""
+ }
+},
+{
+ "model": "accounts.profile",
+ "pk": 7,
+ "fields": {
+  "user": [
+   "arun"
+  ],
+  "phone": "9847000006",
+  "address": "Kakkanad",
+  "bio": "Cyclist and amateur guitarist.",
+  "avatar": ""
+ }
+},
+{
+ "model": "communities.community",
+ "pk": 1,
+ "fields": {
+  "name": "Lakeview Residency",
+  "description": "A friendly apartment community of 120 families on the lake. Share tools, kitchen gear and books with your neighbours.",
+  "location": "Kochi, Kerala",
+  "manager": [
+   "anita"
+  ],
+  "is_active": true,
+  "created_at": "2026-12-17T09:23:54.275Z"
+ }
+},
+{
+ "model": "communities.community",
+ "pk": 2,
+ "fields": {
+  "name": "St. Thomas College Campus",
+  "description": "Students and staff sharing cameras, sports gear, books and project equipment.",
+  "location": "Thrissur, Kerala",
+  "manager": [
+   "joseph"
+  ],
+  "is_active": true,
+  "created_at": "2026-12-17T09:23:54.277Z"
+ }
+},
+{
+ "model": "communities.community",
+ "pk": 3,
+ "fields": {
+  "name": "Kakkanad Neighbourhood Circle",
+  "description": "Residents of Kakkanad lending party supplies, garden tools and travel gear.",
+  "location": "Kakkanad, Kochi",
+  "manager": [
+   "arun"
+  ],
+  "is_active": true,
+  "created_at": "2026-12-17T09:23:54.279Z"
+ }
+},
+{
+ "model": "communities.membership",
+ "pk": 1,
+ "fields": {
+  "user": [
+   "anita"
+  ],
+  "community": 1,
+  "status": "approved",
+  "requested_at": "2026-12-17T09:23:54.276Z",
+  "decided_at": "2026-12-17T09:23:54.276Z"
+ }
+},
+{
+ "model": "communities.membership",
+ "pk": 2,
+ "fields": {
+  "user": [
+   "joseph"
+  ],
+  "community": 2,
+  "status": "approved",
+  "requested_at": "2026-12-17T09:23:54.278Z",
+  "decided_at": "2026-12-17T09:23:54.278Z"
+ }
+},
+{
+ "model": "communities.membership",
+ "pk": 3,
+ "fields": {
+  "user": [
+   "arun"
+  ],
+  "community": 3,
+  "status": "approved",
+  "requested_at": "2026-12-17T09:23:54.279Z",
+  "decided_at": "2026-12-17T09:23:54.279Z"
+ }
+},
+{
+ "model": "communities.membership",
+ "pk": 4,
+ "fields": {
+  "user": [
+   "rahul"
+  ],
+  "community": 1,
+  "status": "approved",
+  "requested_at": "2026-12-17T09:23:54.281Z",
+  "decided_at": "2026-12-17T09:23:54.280Z"
+ }
+},
+{
+ "model": "communities.membership",
+ "pk": 5,
+ "fields": {
+  "user": [
+   "meera"
+  ],
+  "community": 1,
+  "status": "approved",
+  "requested_at": "2026-12-17T09:23:54.282Z",
+  "decided_at": "2026-12-17T09:23:54.281Z"
+ }
+},
+{
+ "model": "communities.membership",
+ "pk": 6,
+ "fields": {
+  "user": [
+   "priya"
+  ],
+  "community": 1,
+  "status": "approved",
+  "requested_at": "2026-12-17T09:23:54.283Z",
+  "decided_at": "2026-12-17T09:23:54.283Z"
+ }
+},
+{
+ "model": "communities.membership",
+ "pk": 7,
+ "fields": {
+  "user": [
+   "arun"
+  ],
+  "community": 1,
+  "status": "approved",
+  "requested_at": "2026-12-17T09:23:54.284Z",
+  "decided_at": "2026-12-17T09:23:54.284Z"
+ }
+},
+{
+ "model": "communities.membership",
+ "pk": 8,
+ "fields": {
+  "user": [
+   "anita"
+  ],
+  "community": 2,
+  "status": "approved",
+  "requested_at": "2026-12-17T09:23:54.286Z",
+  "decided_at": "2026-12-17T09:23:54.285Z"
+ }
+},
+{
+ "model": "communities.membership",
+ "pk": 9,
+ "fields": {
+  "user": [
+   "rahul"
+  ],
+  "community": 2,
+  "status": "approved",
+  "requested_at": "2026-12-17T09:23:54.287Z",
+  "decided_at": "2026-12-17T09:23:54.286Z"
+ }
+},
+{
+ "model": "communities.membership",
+ "pk": 10,
+ "fields": {
+  "user": [
+   "meera"
+  ],
+  "community": 2,
+  "status": "approved",
+  "requested_at": "2026-12-17T09:23:54.288Z",
+  "decided_at": "2026-12-17T09:23:54.288Z"
+ }
+},
+{
+ "model": "communities.membership",
+ "pk": 11,
+ "fields": {
+  "user": [
+   "priya"
+  ],
+  "community": 2,
+  "status": "approved",
+  "requested_at": "2026-12-17T09:23:54.289Z",
+  "decided_at": "2026-12-17T09:23:54.289Z"
+ }
+},
+{
+ "model": "communities.membership",
+ "pk": 12,
+ "fields": {
+  "user": [
+   "anita"
+  ],
+  "community": 3,
+  "status": "approved",
+  "requested_at": "2026-12-17T09:23:54.291Z",
+  "decided_at": "2026-12-17T09:23:54.290Z"
+ }
+},
+{
+ "model": "communities.membership",
+ "pk": 13,
+ "fields": {
+  "user": [
+   "rahul"
+  ],
+  "community": 3,
+  "status": "approved",
+  "requested_at": "2026-12-17T09:23:54.292Z",
+  "decided_at": "2026-12-17T09:23:54.292Z"
+ }
+},
+{
+ "model": "communities.membership",
+ "pk": 14,
+ "fields": {
+  "user": [
+   "meera"
+  ],
+  "community": 3,
+  "status": "approved",
+  "requested_at": "2026-12-17T09:23:54.293Z",
+  "decided_at": "2026-12-17T09:23:54.293Z"
+ }
+},
+{
+ "model": "communities.membership",
+ "pk": 15,
+ "fields": {
+  "user": [
+   "joseph"
+  ],
+  "community": 3,
+  "status": "approved",
+  "requested_at": "2026-12-17T09:23:54.295Z",
+  "decided_at": "2026-12-17T09:23:54.294Z"
+ }
+},
+{
+ "model": "communities.membership",
+ "pk": 16,
+ "fields": {
+  "user": [
+   "priya"
+  ],
+  "community": 3,
+  "status": "approved",
+  "requested_at": "2026-12-17T09:23:54.296Z",
+  "decided_at": "2026-12-17T09:23:54.296Z"
+ }
+},
+{
+ "model": "communities.membership",
+ "pk": 17,
+ "fields": {
+  "user": [
+   "arun"
+  ],
+  "community": 2,
+  "status": "pending",
+  "requested_at": "2026-12-17T09:23:54.297Z",
+  "decided_at": null
+ }
+},
+{
+ "model": "communities.membership",
+ "pk": 18,
+ "fields": {
+  "user": [
+   "joseph"
+  ],
+  "community": 1,
+  "status": "pending",
+  "requested_at": "2026-12-17T09:23:54.298Z",
+  "decided_at": null
+ }
+},
+{
+ "model": "items.category",
+ "pk": 1,
+ "fields": {
+  "name": "Tools",
+  "icon": "bi-tools"
+ }
+},
+{
+ "model": "items.category",
+ "pk": 2,
+ "fields": {
+  "name": "Kitchen",
+  "icon": "bi-cup-hot"
+ }
+},
+{
+ "model": "items.category",
+ "pk": 3,
+ "fields": {
+  "name": "Electronics & Cameras",
+  "icon": "bi-camera"
+ }
+},
+{
+ "model": "items.category",
+ "pk": 4,
+ "fields": {
+  "name": "Books",
+  "icon": "bi-book"
+ }
+},
+{
+ "model": "items.category",
+ "pk": 5,
+ "fields": {
+  "name": "Sports & Outdoors",
+  "icon": "bi-bicycle"
+ }
+},
+{
+ "model": "items.category",
+ "pk": 6,
+ "fields": {
+  "name": "Party & Events",
+  "icon": "bi-balloon"
+ }
+},
+{
+ "model": "items.category",
+ "pk": 7,
+ "fields": {
+  "name": "Garden",
+  "icon": "bi-flower1"
+ }
+},
+{
+ "model": "items.category",
+ "pk": 8,
+ "fields": {
+  "name": "Travel",
+  "icon": "bi-luggage"
+ }
+},
+{
+ "model": "items.category",
+ "pk": 9,
+ "fields": {
+  "name": "Music",
+  "icon": "bi-music-note-beamed"
+ }
+},
+{
+ "model": "items.category",
+ "pk": 10,
+ "fields": {
+  "name": "Games & Toys",
+  "icon": "bi-controller"
+ }
+},
+{
+ "model": "items.category",
+ "pk": 11,
+ "fields": {
+  "name": "Other",
+  "icon": "bi-box-seam"
+ }
+},
+{
+ "model": "items.item",
+ "pk": 1,
+ "fields": {
+  "owner": [
+   "rahul"
+  ],
+  "title": "Bosch Cordless Drill Kit",
+  "description": "18V cordless drill with 2 batteries, charger and a 40-piece bit set. Great for furniture assembly and wall mounting.",
+  "category": 1,
+  "condition": "good",
+  "image": "items/Bosch_Cordless_Drill.jpg",
+  "borrow_fee": "40.00",
+  "security_deposit": "500.00",
+  "is_available": true,
+  "is_hidden": false,
+  "created_at": "2026-12-17T09:23:54.327Z",
+  "communities": [
+   3,
+   1
+  ]
+ }
+},
+{
+ "model": "items.item",
+ "pk": 2,
+ "fields": {
+  "owner": [
+   "rahul"
+  ],
+  "title": "Extension Ladder (8 ft)",
+  "description": "Sturdy aluminium ladder. Needs two hands to carry down the stairs.",
+  "category": 1,
+  "condition": "good",
+  "image": "items/Extension_Ladder_8_.jpg",
+  "borrow_fee": "0.00",
+  "security_deposit": "200.00",
+  "is_available": true,
+  "is_hidden": false,
+  "created_at": "2026-12-17T09:23:54.335Z",
+  "communities": [
+   1
+  ]
+ }
+},
+{
+ "model": "items.item",
+ "pk": 3,
+ "fields": {
+  "owner": [
+   "meera"
+  ],
+  "title": "Pressure Cooker 7L",
+  "description": "Large stainless steel pressure cooker, ideal for functions and big batches.",
+  "category": 2,
+  "condition": "good",
+  "image": "items/Pressure_Cooker_7L.jpg",
+  "borrow_fee": "0.00",
+  "security_deposit": "0.00",
+  "is_available": true,
+  "is_hidden": false,
+  "created_at": "2026-12-17T09:23:54.341Z",
+  "communities": [
+   3,
+   1
+  ]
+ }
+},
+{
+ "model": "items.item",
+ "pk": 4,
+ "fields": {
+  "owner": [
+   "meera"
+  ],
+  "title": "Stand Mixer",
+  "description": "Kitchen stand mixer with dough hook and whisk. Used only a handful of times.",
+  "category": 2,
+  "condition": "new",
+  "image": "items/Stand_Mixer.jpg",
+  "borrow_fee": "60.00",
+  "security_deposit": "1000.00",
+  "is_available": true,
+  "is_hidden": false,
+  "created_at": "2026-12-17T09:23:54.347Z",
+  "communities": [
+   1
+  ]
+ }
+},
+{
+ "model": "items.item",
+ "pk": 5,
+ "fields": {
+  "owner": [
+   "meera"
+  ],
+  "title": "Cookbook Collection (Kerala & South Indian)",
+  "description": "Five well-loved regional cookbooks. Handle with care - a few handwritten notes inside!",
+  "category": 4,
+  "condition": "good",
+  "image": "items/Cookbook_Collection_.jpg",
+  "borrow_fee": "0.00",
+  "security_deposit": "0.00",
+  "is_available": true,
+  "is_hidden": false,
+  "created_at": "2026-12-17T09:23:54.353Z",
+  "communities": [
+   3,
+   1,
+   2
+  ]
+ }
+},
+{
+ "model": "items.item",
+ "pk": 6,
+ "fields": {
+  "owner": [
+   "joseph"
+  ],
+  "title": "DSLR Camera (Canon 1500D) + Lens",
+  "description": "Canon DSLR with 18-55mm lens, 2 batteries, 32GB card and a padded bag.",
+  "category": 3,
+  "condition": "good",
+  "image": "items/DSLR_Camera_Canon_1.jpg",
+  "borrow_fee": "150.00",
+  "security_deposit": "3000.00",
+  "is_available": true,
+  "is_hidden": false,
+  "created_at": "2026-12-17T09:23:54.359Z",
+  "communities": [
+   2
+  ]
+ }
+},
+{
+ "model": "items.item",
+ "pk": 7,
+ "fields": {
+  "owner": [
+   "joseph"
+  ],
+  "title": "4-Person Camping Tent",
+  "description": "Waterproof dome tent, easy to pitch in 10 minutes. Ground sheet included.",
+  "category": 5,
+  "condition": "good",
+  "image": "items/4-Person_Camping_Ten.jpg",
+  "borrow_fee": "80.00",
+  "security_deposit": "800.00",
+  "is_available": true,
+  "is_hidden": false,
+  "created_at": "2026-12-17T09:23:54.366Z",
+  "communities": [
+   3,
+   2
+  ]
+ }
+},
+{
+ "model": "items.item",
+ "pk": 8,
+ "fields": {
+  "owner": [
+   "joseph"
+  ],
+  "title": "Trekking Backpack 60L",
+  "description": "60-litre rucksack with rain cover. Well used but comfortable.",
+  "category": 8,
+  "condition": "fair",
+  "image": "items/Trekking_Backpack_60.jpg",
+  "borrow_fee": "30.00",
+  "security_deposit": "300.00",
+  "is_available": true,
+  "is_hidden": false,
+  "created_at": "2026-12-17T09:23:54.372Z",
+  "communities": [
+   2
+  ]
+ }
+},
+{
+ "model": "items.item",
+ "pk": 9,
+ "fields": {
+  "owner": [
+   "arun"
+  ],
+  "title": "Acoustic Guitar",
+  "description": "Yamaha F310 acoustic guitar with a soft case and spare strings.",
+  "category": 9,
+  "condition": "good",
+  "image": "items/Acoustic_Guitar.jpg",
+  "borrow_fee": "50.00",
+  "security_deposit": "1500.00",
+  "is_available": true,
+  "is_hidden": false,
+  "created_at": "2026-12-17T09:23:54.377Z",
+  "communities": [
+   3
+  ]
+ }
+},
+{
+ "model": "items.item",
+ "pk": 10,
+ "fields": {
+  "owner": [
+   "arun"
+  ],
+  "title": "Mountain Bike (21 speed)",
+  "description": "Medium-frame mountain bike, recently serviced. Helmet included.",
+  "category": 5,
+  "condition": "good",
+  "image": "items/Mountain_Bike_21_sp.jpg",
+  "borrow_fee": "100.00",
+  "security_deposit": "1000.00",
+  "is_available": true,
+  "is_hidden": false,
+  "created_at": "2026-12-17T09:23:54.384Z",
+  "communities": [
+   3
+  ]
+ }
+},
+{
+ "model": "items.item",
+ "pk": 11,
+ "fields": {
+  "owner": [
+   "anita"
+  ],
+  "title": "Projector (HD) with Screen",
+  "description": "Portable HD projector with a 100-inch foldable screen. Great for movie nights and presentations.",
+  "category": 3,
+  "condition": "good",
+  "image": "items/Projector_HD_with_.jpg",
+  "borrow_fee": "120.00",
+  "security_deposit": "2000.00",
+  "is_available": true,
+  "is_hidden": false,
+  "created_at": "2026-12-17T09:23:54.390Z",
+  "communities": [
+   3,
+   1
+  ]
+ }
+},
+{
+ "model": "items.item",
+ "pk": 12,
+ "fields": {
+  "owner": [
+   "anita"
+  ],
+  "title": "Party Tables & Chairs Set",
+  "description": "2 folding tables and 10 chairs. Perfect for birthdays.",
+  "category": 6,
+  "condition": "fair",
+  "image": "items/Party_Tables__Chair.jpg",
+  "borrow_fee": "0.00",
+  "security_deposit": "500.00",
+  "is_available": true,
+  "is_hidden": false,
+  "created_at": "2026-12-17T09:23:54.396Z",
+  "communities": [
+   1
+  ]
+ }
+},
+{
+ "model": "items.item",
+ "pk": 13,
+ "fields": {
+  "owner": [
+   "priya"
+  ],
+  "title": "Garden Tool Set",
+  "description": "Spade, rake, pruning shears and a watering can.",
+  "category": 7,
+  "condition": "good",
+  "image": "items/Garden_Tool_Set.jpg",
+  "borrow_fee": "0.00",
+  "security_deposit": "0.00",
+  "is_available": true,
+  "is_hidden": false,
+  "created_at": "2026-12-17T09:23:54.402Z",
+  "communities": [
+   3
+  ]
+ }
+},
+{
+ "model": "items.item",
+ "pk": 14,
+ "fields": {
+  "owner": [
+   "priya"
+  ],
+  "title": "Board Games Bundle",
+  "description": "Catan, Ludo, Monopoly and Uno. All pieces counted!",
+  "category": 10,
+  "condition": "good",
+  "image": "items/Board_Games_Bundle.jpg",
+  "borrow_fee": "20.00",
+  "security_deposit": "0.00",
+  "is_available": true,
+  "is_hidden": false,
+  "created_at": "2026-12-17T09:23:54.406Z",
+  "communities": [
+   3,
+   1
+  ]
+ }
+},
+{
+ "model": "bookings.borrowrequest",
+ "pk": 1,
+ "fields": {
+  "item": 3,
+  "borrower": [
+   "priya"
+  ],
+  "start_date": "2026-11-17",
+  "end_date": "2026-11-19",
+  "message": "Need it for a housewarming.",
+  "status": "completed",
+  "fee_total": "0.00",
+  "deposit_amount": "0.00",
+  "commission_amount": "0.00",
+  "owner_note": "",
+  "return_condition": "good",
+  "return_note": "",
+  "created_at": "2026-12-17T09:23:54.408Z",
+  "decided_at": "2026-12-17T09:23:54.411Z",
+  "paid_at": null,
+  "handed_over_at": "2026-12-17T09:23:54.412Z",
+  "return_marked_at": "2026-12-17T09:23:54.414Z",
+  "completed_at": "2026-12-17T09:23:54.415Z"
+ }
+},
+{
+ "model": "bookings.borrowrequest",
+ "pk": 2,
+ "fields": {
+  "item": 1,
+  "borrower": [
+   "meera"
+  ],
+  "start_date": "2026-11-27",
+  "end_date": "2026-11-30",
+  "message": "Hanging shelves this weekend.",
+  "status": "completed",
+  "fee_total": "160.00",
+  "deposit_amount": "500.00",
+  "commission_amount": "16.00",
+  "owner_note": "",
+  "return_condition": "good",
+  "return_note": "",
+  "created_at": "2026-12-17T09:23:54.417Z",
+  "decided_at": "2026-12-17T09:23:54.419Z",
+  "paid_at": "2026-12-17T09:23:54.420Z",
+  "handed_over_at": "2026-12-17T09:23:54.422Z",
+  "return_marked_at": "2026-12-17T09:23:54.424Z",
+  "completed_at": "2026-12-17T09:23:54.425Z"
+ }
+},
+{
+ "model": "bookings.borrowrequest",
+ "pk": 3,
+ "fields": {
+  "item": 6,
+  "borrower": [
+   "rahul"
+  ],
+  "start_date": "2026-12-02",
+  "end_date": "2026-12-05",
+  "message": "Cousin's engagement photos.",
+  "status": "completed",
+  "fee_total": "600.00",
+  "deposit_amount": "3000.00",
+  "commission_amount": "60.00",
+  "owner_note": "",
+  "return_condition": "good",
+  "return_note": "",
+  "created_at": "2026-12-17T09:23:54.428Z",
+  "decided_at": "2026-12-17T09:23:54.430Z",
+  "paid_at": "2026-12-17T09:23:54.432Z",
+  "handed_over_at": "2026-12-17T09:23:54.434Z",
+  "return_marked_at": "2026-12-17T09:23:54.435Z",
+  "completed_at": "2026-12-17T09:23:54.436Z"
+ }
+},
+{
+ "model": "bookings.borrowrequest",
+ "pk": 4,
+ "fields": {
+  "item": 7,
+  "borrower": [
+   "priya"
+  ],
+  "start_date": "2026-11-07",
+  "end_date": "2026-11-09",
+  "message": "Weekend trip to Munnar.",
+  "status": "completed",
+  "fee_total": "240.00",
+  "deposit_amount": "800.00",
+  "commission_amount": "24.00",
+  "owner_note": "",
+  "return_condition": "damaged",
+  "return_note": "Two tent pegs lost and a small tear in the fly sheet.",
+  "created_at": "2026-12-17T09:23:54.439Z",
+  "decided_at": "2026-12-17T09:23:54.441Z",
+  "paid_at": "2026-12-17T09:23:54.442Z",
+  "handed_over_at": "2026-12-17T09:23:54.444Z",
+  "return_marked_at": "2026-12-17T09:23:54.445Z",
+  "completed_at": "2026-12-17T09:23:54.446Z"
+ }
+},
+{
+ "model": "bookings.borrowrequest",
+ "pk": 5,
+ "fields": {
+  "item": 5,
+  "borrower": [
+   "rahul"
+  ],
+  "start_date": "2026-11-22",
+  "end_date": "2026-11-29",
+  "message": "",
+  "status": "completed",
+  "fee_total": "0.00",
+  "deposit_amount": "0.00",
+  "commission_amount": "0.00",
+  "owner_note": "",
+  "return_condition": "good",
+  "return_note": "",
+  "created_at": "2026-12-17T09:23:54.449Z",
+  "decided_at": "2026-12-17T09:23:54.451Z",
+  "paid_at": null,
+  "handed_over_at": "2026-12-17T09:23:54.452Z",
+  "return_marked_at": "2026-12-17T09:23:54.453Z",
+  "completed_at": "2026-12-17T09:23:54.454Z"
+ }
+},
+{
+ "model": "bookings.borrowrequest",
+ "pk": 6,
+ "fields": {
+  "item": 9,
+  "borrower": [
+   "joseph"
+  ],
+  "start_date": "2026-12-14",
+  "end_date": "2026-12-20",
+  "message": "Learning for a college fest.",
+  "status": "borrowed",
+  "fee_total": "350.00",
+  "deposit_amount": "1500.00",
+  "commission_amount": "35.00",
+  "owner_note": "",
+  "return_condition": "",
+  "return_note": "",
+  "created_at": "2026-12-17T09:23:54.456Z",
+  "decided_at": "2026-12-17T09:23:54.458Z",
+  "paid_at": "2026-12-17T09:23:54.459Z",
+  "handed_over_at": "2026-12-17T09:23:54.461Z",
+  "return_marked_at": null,
+  "completed_at": null
+ }
+},
+{
+ "model": "bookings.borrowrequest",
+ "pk": 7,
+ "fields": {
+  "item": 11,
+  "borrower": [
+   "meera"
+  ],
+  "start_date": "2026-12-11",
+  "end_date": "2026-12-16",
+  "message": "Movie night with the block.",
+  "status": "borrowed",
+  "fee_total": "720.00",
+  "deposit_amount": "2000.00",
+  "commission_amount": "72.00",
+  "owner_note": "",
+  "return_condition": "",
+  "return_note": "",
+  "created_at": "2026-12-17T09:23:54.462Z",
+  "decided_at": "2026-12-17T09:23:54.464Z",
+  "paid_at": "2026-12-17T09:23:54.465Z",
+  "handed_over_at": "2026-12-17T09:23:54.467Z",
+  "return_marked_at": null,
+  "completed_at": null
+ }
+},
+{
+ "model": "bookings.borrowrequest",
+ "pk": 8,
+ "fields": {
+  "item": 4,
+  "borrower": [
+   "priya"
+  ],
+  "start_date": "2026-12-13",
+  "end_date": "2026-12-16",
+  "message": "Birthday cake baking.",
+  "status": "return_pending",
+  "fee_total": "240.00",
+  "deposit_amount": "1000.00",
+  "commission_amount": "24.00",
+  "owner_note": "",
+  "return_condition": "",
+  "return_note": "",
+  "created_at": "2026-12-17T09:23:54.468Z",
+  "decided_at": "2026-12-17T09:23:54.470Z",
+  "paid_at": "2026-12-17T09:23:54.471Z",
+  "handed_over_at": "2026-12-17T09:23:54.473Z",
+  "return_marked_at": "2026-12-17T09:23:54.474Z",
+  "completed_at": null
+ }
+},
+{
+ "model": "bookings.borrowrequest",
+ "pk": 9,
+ "fields": {
+  "item": 10,
+  "borrower": [
+   "anita"
+  ],
+  "start_date": "2026-12-18",
+  "end_date": "2026-12-20",
+  "message": "Morning rides.",
+  "status": "paid",
+  "fee_total": "300.00",
+  "deposit_amount": "1000.00",
+  "commission_amount": "30.00",
+  "owner_note": "",
+  "return_condition": "",
+  "return_note": "",
+  "created_at": "2026-12-17T09:23:54.475Z",
+  "decided_at": "2026-12-17T09:23:54.477Z",
+  "paid_at": "2026-12-17T09:23:54.478Z",
+  "handed_over_at": null,
+  "return_marked_at": null,
+  "completed_at": null
+ }
+},
+{
+ "model": "bookings.borrowrequest",
+ "pk": 10,
+ "fields": {
+  "item": 8,
+  "borrower": [
+   "rahul"
+  ],
+  "start_date": "2026-12-22",
+  "end_date": "2026-12-25",
+  "message": "Western Ghats trek.",
+  "status": "approved",
+  "fee_total": "120.00",
+  "deposit_amount": "300.00",
+  "commission_amount": "12.00",
+  "owner_note": "Pick up from my flat anytime after 6 pm.",
+  "return_condition": "",
+  "return_note": "",
+  "created_at": "2026-12-17T09:23:54.480Z",
+  "decided_at": "2026-12-17T09:23:54.482Z",
+  "paid_at": null,
+  "handed_over_at": null,
+  "return_marked_at": null,
+  "completed_at": null
+ }
+},
+{
+ "model": "bookings.borrowrequest",
+ "pk": 11,
+ "fields": {
+  "item": 1,
+  "borrower": [
+   "priya"
+  ],
+  "start_date": "2026-12-19",
+  "end_date": "2026-12-21",
+  "message": "Need to put up curtain rods.",
+  "status": "pending",
+  "fee_total": "120.00",
+  "deposit_amount": "500.00",
+  "commission_amount": "12.00",
+  "owner_note": "",
+  "return_condition": "",
+  "return_note": "",
+  "created_at": "2026-12-17T09:23:54.484Z",
+  "decided_at": null,
+  "paid_at": null,
+  "handed_over_at": null,
+  "return_marked_at": null,
+  "completed_at": null
+ }
+},
+{
+ "model": "bookings.borrowrequest",
+ "pk": 12,
+ "fields": {
+  "item": 12,
+  "borrower": [
+   "rahul"
+  ],
+  "start_date": "2026-12-27",
+  "end_date": "2026-12-28",
+  "message": "Son's birthday party.",
+  "status": "pending",
+  "fee_total": "0.00",
+  "deposit_amount": "500.00",
+  "commission_amount": "0.00",
+  "owner_note": "",
+  "return_condition": "",
+  "return_note": "",
+  "created_at": "2026-12-17T09:23:54.485Z",
+  "decided_at": null,
+  "paid_at": null,
+  "handed_over_at": null,
+  "return_marked_at": null,
+  "completed_at": null
+ }
+},
+{
+ "model": "bookings.borrowrequest",
+ "pk": 13,
+ "fields": {
+  "item": 6,
+  "borrower": [
+   "meera"
+  ],
+  "start_date": "2026-12-24",
+  "end_date": "2026-12-26",
+  "message": "Photoshoot for my blog.",
+  "status": "pending",
+  "fee_total": "450.00",
+  "deposit_amount": "3000.00",
+  "commission_amount": "45.00",
+  "owner_note": "",
+  "return_condition": "",
+  "return_note": "",
+  "created_at": "2026-12-17T09:23:54.487Z",
+  "decided_at": null,
+  "paid_at": null,
+  "handed_over_at": null,
+  "return_marked_at": null,
+  "completed_at": null
+ }
+},
+{
+ "model": "bookings.borrowrequest",
+ "pk": 14,
+ "fields": {
+  "item": 13,
+  "borrower": [
+   "meera"
+  ],
+  "start_date": "2026-12-20",
+  "end_date": "2026-12-21",
+  "message": "Repotting plants.",
+  "status": "rejected",
+  "fee_total": "0.00",
+  "deposit_amount": "0.00",
+  "commission_amount": "0.00",
+  "owner_note": "Lent to someone else already.",
+  "return_condition": "",
+  "return_note": "",
+  "created_at": "2026-12-17T09:23:54.488Z",
+  "decided_at": "2026-12-17T09:23:54.489Z",
+  "paid_at": null,
+  "handed_over_at": null,
+  "return_marked_at": null,
+  "completed_at": null
+ }
+},
+{
+ "model": "bookings.borrowrequest",
+ "pk": 15,
+ "fields": {
+  "item": 14,
+  "borrower": [
+   "rahul"
+  ],
+  "start_date": "2026-12-23",
+  "end_date": "2026-12-24",
+  "message": "",
+  "status": "cancelled",
+  "fee_total": "40.00",
+  "deposit_amount": "0.00",
+  "commission_amount": "4.00",
+  "owner_note": "",
+  "return_condition": "",
+  "return_note": "",
+  "created_at": "2026-12-17T09:23:54.490Z",
+  "decided_at": null,
+  "paid_at": null,
+  "handed_over_at": null,
+  "return_marked_at": null,
+  "completed_at": null
+ }
+},
+{
+ "model": "bookings.transaction",
+ "pk": 1,
+ "fields": {
+  "request": 2,
+  "user": [
+   "meera"
+  ],
+  "kind": "payment",
+  "amount": "660.00",
+  "reference": "SN1DE6874DA3",
+  "note": "Fee 160.00 + refundable deposit 500.00",
+  "created_at": "2026-12-17T09:23:54.421Z"
+ }
+},
+{
+ "model": "bookings.transaction",
+ "pk": 2,
+ "fields": {
+  "request": 2,
+  "user": null,
+  "kind": "commission",
+  "amount": "16.00",
+  "reference": "SN3BCF5476D4",
+  "note": "10% of fee 160.00",
+  "created_at": "2026-12-17T09:23:54.425Z"
+ }
+},
+{
+ "model": "bookings.transaction",
+ "pk": 3,
+ "fields": {
+  "request": 2,
+  "user": [
+   "rahul"
+  ],
+  "kind": "payout",
+  "amount": "144.00",
+  "reference": "SN5000B2298E",
+  "note": "Borrowing fee after platform commission",
+  "created_at": "2026-12-17T09:23:54.426Z"
+ }
+},
+{
+ "model": "bookings.transaction",
+ "pk": 4,
+ "fields": {
+  "request": 2,
+  "user": [
+   "meera"
+  ],
+  "kind": "deposit_refund",
+  "amount": "500.00",
+  "reference": "SN0C3374402F",
+  "note": "Security deposit refunded",
+  "created_at": "2026-12-17T09:23:54.427Z"
+ }
+},
+{
+ "model": "bookings.transaction",
+ "pk": 5,
+ "fields": {
+  "request": 3,
+  "user": [
+   "rahul"
+  ],
+  "kind": "payment",
+  "amount": "3600.00",
+  "reference": "SN8F07C7DB39",
+  "note": "Fee 600.00 + refundable deposit 3000.00",
+  "created_at": "2026-12-17T09:23:54.433Z"
+ }
+},
+{
+ "model": "bookings.transaction",
+ "pk": 6,
+ "fields": {
+  "request": 3,
+  "user": null,
+  "kind": "commission",
+  "amount": "60.00",
+  "reference": "SN241A6141C9",
+  "note": "10% of fee 600.00",
+  "created_at": "2026-12-17T09:23:54.436Z"
+ }
+},
+{
+ "model": "bookings.transaction",
+ "pk": 7,
+ "fields": {
+  "request": 3,
+  "user": [
+   "joseph"
+  ],
+  "kind": "payout",
+  "amount": "540.00",
+  "reference": "SND46047BDA2",
+  "note": "Borrowing fee after platform commission",
+  "created_at": "2026-12-17T09:23:54.437Z"
+ }
+},
+{
+ "model": "bookings.transaction",
+ "pk": 8,
+ "fields": {
+  "request": 3,
+  "user": [
+   "rahul"
+  ],
+  "kind": "deposit_refund",
+  "amount": "3000.00",
+  "reference": "SN2663449AE5",
+  "note": "Security deposit refunded",
+  "created_at": "2026-12-17T09:23:54.438Z"
+ }
+},
+{
+ "model": "bookings.transaction",
+ "pk": 9,
+ "fields": {
+  "request": 4,
+  "user": [
+   "priya"
+  ],
+  "kind": "payment",
+  "amount": "1040.00",
+  "reference": "SNFE0D2BEFF1",
+  "note": "Fee 240.00 + refundable deposit 800.00",
+  "created_at": "2026-12-17T09:23:54.443Z"
+ }
+},
+{
+ "model": "bookings.transaction",
+ "pk": 10,
+ "fields": {
+  "request": 4,
+  "user": null,
+  "kind": "commission",
+  "amount": "24.00",
+  "reference": "SN5F3021C07A",
+  "note": "10% of fee 240.00",
+  "created_at": "2026-12-17T09:23:54.446Z"
+ }
+},
+{
+ "model": "bookings.transaction",
+ "pk": 11,
+ "fields": {
+  "request": 4,
+  "user": [
+   "joseph"
+  ],
+  "kind": "payout",
+  "amount": "216.00",
+  "reference": "SN6E82CA2A26",
+  "note": "Borrowing fee after platform commission",
+  "created_at": "2026-12-17T09:23:54.447Z"
+ }
+},
+{
+ "model": "bookings.transaction",
+ "pk": 12,
+ "fields": {
+  "request": 4,
+  "user": [
+   "joseph"
+  ],
+  "kind": "deposit_forfeit",
+  "amount": "800.00",
+  "reference": "SN3935EDF3AF",
+  "note": "Deposit kept by owner: Two tent pegs lost and a small tear in the fly sheet.",
+  "created_at": "2026-12-17T09:23:54.447Z"
+ }
+},
+{
+ "model": "bookings.transaction",
+ "pk": 13,
+ "fields": {
+  "request": 6,
+  "user": [
+   "joseph"
+  ],
+  "kind": "payment",
+  "amount": "1850.00",
+  "reference": "SN9A9ECD736C",
+  "note": "Fee 350.00 + refundable deposit 1500.00",
+  "created_at": "2026-12-17T09:23:54.460Z"
+ }
+},
+{
+ "model": "bookings.transaction",
+ "pk": 14,
+ "fields": {
+  "request": 7,
+  "user": [
+   "meera"
+  ],
+  "kind": "payment",
+  "amount": "2720.00",
+  "reference": "SNBDB2D03980",
+  "note": "Fee 720.00 + refundable deposit 2000.00",
+  "created_at": "2026-12-17T09:23:54.466Z"
+ }
+},
+{
+ "model": "bookings.transaction",
+ "pk": 15,
+ "fields": {
+  "request": 8,
+  "user": [
+   "priya"
+  ],
+  "kind": "payment",
+  "amount": "1240.00",
+  "reference": "SN1D701E440C",
+  "note": "Fee 240.00 + refundable deposit 1000.00",
+  "created_at": "2026-12-17T09:23:54.471Z"
+ }
+},
+{
+ "model": "bookings.transaction",
+ "pk": 16,
+ "fields": {
+  "request": 9,
+  "user": [
+   "anita"
+  ],
+  "kind": "payment",
+  "amount": "1300.00",
+  "reference": "SN799E4A03EB",
+  "note": "Fee 300.00 + refundable deposit 1000.00",
+  "created_at": "2026-12-17T09:23:54.479Z"
+ }
+},
+{
+ "model": "feedback.review",
+ "pk": 1,
+ "fields": {
+  "request": 1,
+  "reviewer": [
+   "priya"
+  ],
+  "reviewee": [
+   "meera"
+  ],
+  "rating": 5,
+  "comment": "Super friendly and the cooker was spotless. Thank you!",
+  "created_at": "2026-12-17T09:23:54.492Z"
+ }
+},
+{
+ "model": "feedback.review",
+ "pk": 2,
+ "fields": {
+  "request": 1,
+  "reviewer": [
+   "meera"
+  ],
+  "reviewee": [
+   "priya"
+  ],
+  "rating": 5,
+  "comment": "Returned on time, great borrower.",
+  "created_at": "2026-12-17T09:23:54.493Z"
+ }
+},
+{
+ "model": "feedback.review",
+ "pk": 3,
+ "fields": {
+  "request": 2,
+  "reviewer": [
+   "meera"
+  ],
+  "reviewee": [
+   "rahul"
+  ],
+  "rating": 5,
+  "comment": "Drill worked perfectly and Rahul even lent extra bits.",
+  "created_at": "2026-12-17T09:23:54.494Z"
+ }
+},
+{
+ "model": "feedback.review",
+ "pk": 4,
+ "fields": {
+  "request": 2,
+  "reviewer": [
+   "rahul"
+  ],
+  "reviewee": [
+   "meera"
+  ],
+  "rating": 4,
+  "comment": "Returned clean and on time.",
+  "created_at": "2026-12-17T09:23:54.494Z"
+ }
+},
+{
+ "model": "feedback.review",
+ "pk": 5,
+ "fields": {
+  "request": 3,
+  "reviewer": [
+   "rahul"
+  ],
+  "reviewee": [
+   "joseph"
+  ],
+  "rating": 5,
+  "comment": "Excellent camera, Joseph explained everything. Highly recommended.",
+  "created_at": "2026-12-17T09:23:54.495Z"
+ }
+},
+{
+ "model": "feedback.review",
+ "pk": 6,
+ "fields": {
+  "request": 4,
+  "reviewer": [
+   "priya"
+  ],
+  "reviewee": [
+   "joseph"
+  ],
+  "rating": 3,
+  "comment": "Tent was fine but the deposit dispute was awkward.",
+  "created_at": "2026-12-17T09:23:54.496Z"
+ }
+},
+{
+ "model": "feedback.review",
+ "pk": 7,
+ "fields": {
+  "request": 4,
+  "reviewer": [
+   "joseph"
+  ],
+  "reviewee": [
+   "priya"
+  ],
+  "rating": 2,
+  "comment": "Returned damaged and a day late.",
+  "created_at": "2026-12-17T09:23:54.496Z"
+ }
+},
+{
+ "model": "feedback.review",
+ "pk": 8,
+ "fields": {
+  "request": 5,
+  "reviewer": [
+   "rahul"
+  ],
+  "reviewee": [
+   "meera"
+  ],
+  "rating": 5,
+  "comment": "Loved the recipes!",
+  "created_at": "2026-12-17T09:23:54.497Z"
+ }
+},
+{
+ "model": "feedback.complaint",
+ "pk": 1,
+ "fields": {
+  "complainant": [
+   "joseph"
+  ],
+  "category": "return",
+  "subject": "Tent returned damaged",
+  "description": "The tent came back with a tear in the fly sheet and two missing pegs. I kept the deposit but she disagrees. Please look into it.",
+  "against_user": [
+   "priya"
+  ],
+  "item": 7,
+  "request": 4,
+  "community": 2,
+  "status": "open",
+  "manager_note": "",
+  "admin_response": "",
+  "created_at": "2026-12-17T09:23:54.498Z",
+  "updated_at": "2026-12-17T09:23:54.498Z"
+ }
+},
+{
+ "model": "feedback.complaint",
+ "pk": 2,
+ "fields": {
+  "complainant": [
+   "meera"
+  ],
+  "category": "item",
+  "subject": "Ladder listing photo is misleading",
+  "description": "The ladder listing says 8 ft but the photo looks like a smaller step ladder. Could someone verify?",
+  "against_user": [
+   "rahul"
+  ],
+  "item": 2,
+  "request": null,
+  "community": 1,
+  "status": "in_review",
+  "manager_note": "",
+  "admin_response": "Contacted the owner to update the listing.",
+  "created_at": "2026-12-17T09:23:54.499Z",
+  "updated_at": "2026-12-17T09:23:54.499Z"
+ }
+},
+{
+ "model": "feedback.complaint",
+ "pk": 3,
+ "fields": {
+  "complainant": [
+   "priya"
+  ],
+  "category": "other",
+  "subject": "Suggestion: add pickup time slots",
+  "description": "It would be handy if owners could state pickup time slots on the item page.",
+  "against_user": null,
+  "item": null,
+  "request": null,
+  "community": null,
+  "status": "resolved",
+  "manager_note": "",
+  "admin_response": "Thanks! Please mention the slot in the note when you accept a request - noted for a future update.",
+  "created_at": "2026-12-17T09:23:54.500Z",
+  "updated_at": "2026-12-17T09:23:54.500Z"
+ }
+}
+]

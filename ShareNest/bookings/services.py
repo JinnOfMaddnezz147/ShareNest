@@ -2,6 +2,7 @@
 
 Kept out of views so it is easy to read (and to explain in a viva!).
 """
+from django.conf import settings
 from django.db import transaction
 from django.utils import timezone
 
@@ -42,19 +43,28 @@ def reject(req, note=""):
 
 
 @transaction.atomic
-def cancel(req):
+def cancel(req, by_owner=False):
+    """Cancel a booking before handover.
+
+    The borrower may cancel while it is pending, approved or paid. The owner
+    may only cancel an *approved, still unpaid* booking - this frees the dates
+    when a borrower never pays - and cannot cancel after money has been paid.
+    """
     req = BorrowRequest.objects.select_for_update().get(pk=req.pk)
     if req.status not in (BorrowRequest.PENDING, BorrowRequest.APPROVED, BorrowRequest.PAID):
         raise BookingError("This booking can no longer be cancelled.")
+    if by_owner and req.status != BorrowRequest.APPROVED:
+        raise BookingError("Owners can cancel only approved bookings that have not been paid yet.")
     was_paid = req.status == BorrowRequest.PAID
     req.status = BorrowRequest.CANCELLED
     req.save()
     if was_paid:
         # Simulated full refund of everything the borrower paid (fee + deposit).
+        # Recorded as its own kind so "deposits refunded" totals stay accurate.
         Transaction.objects.create(
             request=req,
             user=req.borrower,
-            kind=Transaction.DEPOSIT_REFUND,
+            kind=Transaction.BOOKING_REFUND,
             amount=req.amount_to_pay,
             note="Booking cancelled - full refund (fee + deposit)",
         )
@@ -129,7 +139,7 @@ def confirm_return(req, condition, note=""):
     if req.fee_total > 0:
         Transaction.objects.create(
             request=req, user=None, kind=Transaction.COMMISSION, amount=req.commission_amount,
-            note=f"{int(req.commission_amount / req.fee_total * 100)}% of fee {req.fee_total}",
+            note=f"{int(settings.COMMISSION_RATE * 100)}% of fee {req.fee_total}",
         )
         Transaction.objects.create(
             request=req, user=req.owner, kind=Transaction.OWNER_PAYOUT, amount=req.owner_earning,

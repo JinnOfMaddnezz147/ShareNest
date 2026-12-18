@@ -134,12 +134,14 @@ class Transaction(models.Model):
     OWNER_PAYOUT = "payout"
     DEPOSIT_REFUND = "deposit_refund"
     DEPOSIT_FORFEIT = "deposit_forfeit"
+    BOOKING_REFUND = "booking_refund"
     KIND_CHOICES = [
         (PAYMENT, "Borrower payment (fee + deposit)"),
         (COMMISSION, "Platform commission (10% of fee)"),
         (OWNER_PAYOUT, "Payout to owner"),
         (DEPOSIT_REFUND, "Deposit refunded to borrower"),
         (DEPOSIT_FORFEIT, "Deposit paid to owner (damage)"),
+        (BOOKING_REFUND, "Booking cancelled - full refund"),
     ]
 
     request = models.ForeignKey(BorrowRequest, on_delete=models.CASCADE, related_name="transactions")
@@ -171,4 +173,4 @@ class Transaction(models.Model):
     @property
     def is_credit_to_user(self):
         """True when money flows TO the user (refund, payout)."""
-        return self.kind in (self.OWNER_PAYOUT, self.DEPOSIT_REFUND, self.DEPOSIT_FORFEIT)
+        return self.kind in (self.OWNER_PAYOUT, self.DEPOSIT_REFUND, self.DEPOSIT_FORFEIT, self.BOOKING_REFUND)

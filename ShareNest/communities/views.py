@@ -26,7 +26,9 @@ def community_list(request):
 
 @login_required
 def community_detail(request, pk):
-    community = get_object_or_404(Community, pk=pk, is_active=True)
+    # Administrators may open inactive communities (links from the admin panel).
+    communities = Community.objects.all() if request.user.is_staff else Community.objects.filter(is_active=True)
+    community = get_object_or_404(communities, pk=pk)
     membership = Membership.objects.filter(user=request.user, community=community).first()
     is_member = membership is not None and membership.status == "approved"
     is_manager = community.manager_id == request.user.id
@@ -34,9 +36,16 @@ def community_detail(request, pk):
     items = []
     members = []
     if can_view:
+        # Only items whose owner is still an approved member of this community.
         items = (
-            Item.objects.filter(communities=community, is_hidden=False)
+            Item.objects.filter(
+                communities=community,
+                is_hidden=False,
+                owner__memberships__community=community,
+                owner__memberships__status="approved",
+            )
             .select_related("category", "owner")
+            .distinct()
             .order_by("-created_at")
         )
         members = community.memberships.filter(status="approved").select_related("user")

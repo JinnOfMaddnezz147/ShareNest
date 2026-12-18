@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth import get_user_model
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm, PasswordResetForm, SetPasswordForm, UserCreationForm
 
 from core.forms import BootstrapFormMixin
 
@@ -59,3 +59,15 @@ class ProfileUpdateForm(BootstrapFormMixin, forms.ModelForm):
         model = Profile
         fields = ("phone", "address", "bio", "avatar")
         widgets = {"bio": forms.Textarea(attrs={"rows": 3})}
+
+
+class ShareNestPasswordChangeForm(BootstrapFormMixin, PasswordChangeForm):
+    pass
+
+
+class ShareNestPasswordResetForm(BootstrapFormMixin, PasswordResetForm):
+    pass
+
+
+class ShareNestSetPasswordForm(BootstrapFormMixin, SetPasswordForm):
+    pass

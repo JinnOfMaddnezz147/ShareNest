@@ -16,6 +16,7 @@
       {% if complaint.request %}<li>Booking: <a href="{% url 'bookings:detail' complaint.request.pk %}">#{{ complaint.request.pk }}</a></li>{% endif %}
       {% if complaint.community %}<li>Community: {{ complaint.community.name }}</li>{% endif %}
     </ul>
+    {% if complaint.manager_note %}<hr><h6 class="small">Community manager's comment</h6><p class="small mb-0" style="white-space: pre-line">{{ complaint.manager_note }}</p>{% endif %}
   </div></div></div>
   <div class="col-lg-5"><div class="card"><div class="card-body">
     <h6>Respond</h6>

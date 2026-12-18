@@ -3,7 +3,7 @@ from functools import wraps
 from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
-from django.db.models import Count, Q, Sum
+from django.db.models import Count, Exists, OuterRef, Q, Sum
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
@@ -71,14 +71,20 @@ def manager_community(request, pk):
     items = (
         Item.objects.filter(communities=community)
         .select_related("owner", "category")
-        .annotate(times_lent=Count("requests", filter=Q(requests__status="completed"), distinct=True))
+        .annotate(
+            times_lent=Count("requests", filter=Q(requests__status="completed"), distinct=True),
+            owner_is_member=Exists(
+                Membership.objects.filter(community=community, user_id=OuterRef("owner_id"), status="approved")
+            ),
+        )
     )
-    member_ids = list(members.values_list("user_id", flat=True))
     item_ids = list(items.values_list("id", flat=True))
+    # Complete history for the community's items - including bookings made by
+    # members who have since left or been removed.
     activity = (
-        BorrowRequest.objects.filter(item_id__in=item_ids, borrower_id__in=member_ids)
+        BorrowRequest.objects.filter(item_id__in=item_ids)
         .select_related("item", "borrower", "item__owner")
-        .order_by("-created_at")[:15]
+        .order_by("-created_at")[:25]
     )
     stats = {
         "members": members.count(),
@@ -100,6 +106,23 @@ def manager_community(request, pk):
             "complaints": complaints,
         },
     )
+
+
+@login_required
+@require_POST
+def manager_item_unlink(request, pk, item_id):
+    """Moderation: stop sharing an item in this community (the owner's other
+    communities and any existing bookings are not affected)."""
+    community = get_object_or_404(Community, pk=pk, is_active=True)
+    if community.manager_id != request.user.id and not request.user.is_staff:
+        raise Http404()
+    item = get_object_or_404(Item, pk=item_id, communities=community)
+    item.communities.remove(community)
+    messages.success(
+        request,
+        f'"{item.title}" was removed from {community.name}. Its owner can share it again if the issue is sorted out.',
+    )
+    return redirect("dashboard:manager_community", pk=community.pk)
 
 
 @login_required
@@ -272,6 +295,8 @@ def admin_transactions(request):
             "payments": totals.get("payment", 0),
             "payouts": totals.get("payout", 0),
             "refunds": totals.get("deposit_refund", 0),
+            "booking_refunds": totals.get("booking_refund", 0),
+            "forfeits": totals.get("deposit_forfeit", 0),
         },
     )
 
@@ -311,3 +336,26 @@ def admin_categories(request):
         return redirect("dashboard:admin_categories")
     categories = Category.objects.annotate(item_total=Count("items"))
     return render(request, "dashboard/admin_categories.html", {"categories": categories, "form": form})
+
+
+@staff_required
+def admin_category_edit(request, pk):
+    category = get_object_or_404(Category, pk=pk)
+    form = CategoryForm(request.POST or None, instance=category)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, "Category updated.")
+        return redirect("dashboard:admin_categories")
+    return render(request, "dashboard/admin_category_edit.html", {"form": form, "category": category})
+
+
+@staff_required
+@require_POST
+def admin_category_delete(request, pk):
+    category = get_object_or_404(Category, pk=pk)
+    if category.items.exists():
+        messages.error(request, f'"{category.name}" still has items and cannot be deleted. Rename it instead.')
+    else:
+        category.delete()
+        messages.success(request, "Category deleted.")
+    return redirect("dashboard:admin_categories")

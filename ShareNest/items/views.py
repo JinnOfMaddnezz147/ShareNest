@@ -13,7 +13,7 @@ from core.constants import BLOCKING_STATUSES
 
 from .forms import BrowseFilterForm, ItemForm
 from .models import Category, Item
-from .utils import visible_items
+from .utils import can_view_item, visible_items
 
 
 @login_required
@@ -34,8 +34,10 @@ def browse(request):
     elif data.get("fee") == "paid":
         items = items.exclude(borrow_fee=0, security_deposit=0)
 
-    # By default only show items the owner has marked as available.
-    only_available = request.GET.get("available", "1") == "1"
+    # "Only available" is ON for a first visit (no filters in the URL) and
+    # otherwise follows the checkbox: an unchecked box is simply absent from GET.
+    submitted = set(request.GET) - {"page"}
+    only_available = ("available" in request.GET) if submitted else True
     if only_available:
         items = items.filter(is_available=True)
 
@@ -68,12 +70,11 @@ def browse(request):
 @login_required
 def item_detail(request, pk):
     item = get_object_or_404(Item.objects.select_related("category", "owner", "owner__profile"), pk=pk)
-    allowed = visible_items(request.user).filter(pk=item.pk).exists() or item.owner_id == request.user.id
-    if not allowed:
+    if not can_view_item(request.user, item):
         raise Http404("This item is not shared in any of your communities.")
     is_owner = item.owner_id == request.user.id
     reviews = item.owner.reviews_received.filter(request__item=item).select_related("reviewer")
-    can_request = (not is_owner) and item.is_available and not item.is_hidden
+    can_request = (not is_owner) and (not request.user.is_staff) and item.is_available and not item.is_hidden
     return render(
         request,
         "items/detail.html",

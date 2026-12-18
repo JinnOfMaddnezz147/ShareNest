@@ -4,13 +4,6 @@
 <div class="row justify-content-center"><div class="col-lg-7">
   <div class="card"><div class="card-body p-4">
     <h4 class="mb-3"><i class="bi bi-flag text-danger"></i> Report a complaint</h4>
-    {% if against or item or request_obj %}
-    <div class="alert alert-light border small">
-      {% if against %}<div>About member: <strong>{{ against.username }}</strong></div>{% endif %}
-      {% if item %}<div>About item: <strong>{{ item.title }}</strong></div>{% endif %}
-      {% if request_obj %}<div>About booking: <strong>#{{ request_obj.pk }}</strong></div>{% endif %}
-    </div>
-    {% endif %}
     <form method="post" novalidate>
       {% csrf_token %}
       {% include 'partials/form_fields.html' %}

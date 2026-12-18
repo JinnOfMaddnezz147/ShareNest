@@ -46,12 +46,13 @@
   <div class="col-lg-6">
     <h5>Items shared in this community</h5>
     <div class="card"><div class="table-responsive"><table class="table table-sn mb-0">
-      <thead><tr><th>Item</th><th>Owner</th><th>Status</th><th>Lent</th></tr></thead>
+      <thead><tr><th>Item</th><th>Owner</th><th>Status</th><th>Lent</th><th></th></tr></thead>
       <tbody>
       {% for i in items %}<tr>
-        <td><a href="{% url 'items:detail' i.pk %}" class="text-decoration-none">{{ i.title }}</a></td><td>{{ i.owner.username }}</td>
+        <td><a href="{% url 'items:detail' i.pk %}" class="text-decoration-none">{{ i.title }}</a></td><td>{{ i.owner.username }}{% if not i.owner_is_member %} <span class="badge text-bg-secondary" title="Owner is no longer a member">left</span>{% endif %}</td>
         <td><span class="badge text-bg-{{ i.availability_color }}">{{ i.availability_label }}</span></td><td>{{ i.times_lent }}</td>
-      </tr>{% empty %}<tr><td colspan="4" class="text-center text-muted py-3">No items yet.</td></tr>{% endfor %}
+        <td class="text-end"><form method="post" action="{% url 'dashboard:manager_item_unlink' community.pk i.pk %}" onsubmit="return confirm('Remove this item from the community?')">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Unlink</button></form></td>
+      </tr>{% empty %}<tr><td colspan="5" class="text-center text-muted py-3">No items yet.</td></tr>{% endfor %}
       </tbody></table></div></div>
   </div>
 </div>
@@ -74,7 +75,7 @@
   {% for c in complaints %}<tr>
     <td>{{ c.pk }}</td><td>{{ c.subject }}</td><td>{{ c.complainant.username }}</td><td>{{ c.created_at|date:"d M Y" }}</td>
     <td><span class="badge text-bg-{{ c.status|status_color }}">{{ c.get_status_display }}</span></td>
-    <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'feedback:complaint_detail' c.pk %}">View</a></td>
+    <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'feedback:complaint_detail' c.pk %}">View / respond</a></td>
   </tr>{% empty %}<tr><td colspan="6" class="text-center text-muted py-3">No reported issues.</td></tr>{% endfor %}
   </tbody></table></div></div>
 {% endblock %}

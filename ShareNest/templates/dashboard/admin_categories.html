@@ -5,8 +5,10 @@
 {% include 'dashboard/_admin_nav.html' %}
 <div class="row g-4">
   <div class="col-lg-7"><div class="card"><div class="table-responsive"><table class="table table-sn mb-0">
-    <thead><tr><th>Category</th><th>Icon class</th><th>Items</th></tr></thead>
-    <tbody>{% for c in categories %}<tr><td><i class="bi {{ c.icon }} text-primary"></i> {{ c.name }}</td><td><code>{{ c.icon }}</code></td><td>{{ c.item_total }}</td></tr>{% endfor %}</tbody>
+    <thead><tr><th>Category</th><th>Icon class</th><th>Items</th><th></th></tr></thead>
+    <tbody>{% for c in categories %}<tr><td><i class="bi {{ c.icon }} text-primary"></i> {{ c.name }}</td><td><code>{{ c.icon }}</code></td><td>{{ c.item_total }}</td>
+    <td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-primary" href="{% url 'dashboard:admin_category_edit' c.pk %}">Edit</a>
+      <form method="post" action="{% url 'dashboard:admin_category_delete' c.pk %}" class="d-inline" onsubmit="return confirm('Delete this category?')">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" {% if c.item_total %}disabled title="Has items"{% endif %}>Delete</button></form></td></tr>{% endfor %}</tbody>
   </table></div></div></div>
   <div class="col-lg-5"><div class="card"><div class="card-body">
     <h6>Add category</h6>

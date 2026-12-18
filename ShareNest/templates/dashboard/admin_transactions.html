@@ -9,6 +9,8 @@
   <div class="col-6 col-md-3"><div class="card stat-card"><div class="card-body"><div class="stat-number">{{ commission|money }}</div><div class="small text-muted">Platform commission ({{ COMMISSION_PERCENT }}%)</div></div></div></div>
   <div class="col-6 col-md-3"><div class="card stat-card"><div class="card-body"><div class="stat-number">{{ payouts|money }}</div><div class="small text-muted">Paid out to owners</div></div></div></div>
   <div class="col-6 col-md-3"><div class="card stat-card"><div class="card-body"><div class="stat-number">{{ refunds|money }}</div><div class="small text-muted">Deposits refunded</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="card-body"><div class="stat-number">{{ booking_refunds|money }}</div><div class="small text-muted">Cancelled bookings refunded</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="card-body"><div class="stat-number">{{ forfeits|money }}</div><div class="small text-muted">Deposits forfeited (damage)</div></div></div></div>
 </div>
 <form method="get" class="mb-3" style="max-width:320px">
   <select name="kind" class="form-select" onchange="this.form.submit()"><option value="">All transaction types</option>

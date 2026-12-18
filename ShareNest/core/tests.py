@@ -12,7 +12,7 @@ from django.utils import timezone
 from bookings import services
 from bookings.models import BorrowRequest, Transaction
 from communities.models import Community, Membership
-from feedback.models import Review
+from feedback.models import Complaint, Review
 from items.models import Category, Item
 
 User = get_user_model()
@@ -107,8 +107,9 @@ class MoneyFlowTests(BaseCase):
         services.approve(req)
         services.pay(req)
         services.cancel(req)
-        refund = req.transactions.get(kind="deposit_refund")
+        refund = req.transactions.get(kind="booking_refund")
         self.assertEqual(refund.amount, Decimal("450.00"))
+        self.assertFalse(req.transactions.filter(kind="deposit_refund").exists())
 
 
 class AvailabilityTests(BaseCase):
@@ -342,3 +343,91 @@ class SmokeTests(TestCase):
         fees = BorrowRequest.objects.filter(status="completed").aggregate(t=Sum("fee_total"))["t"]
         commission = Transaction.objects.filter(kind="commission").aggregate(t=Sum("amount"))["t"]
         self.assertEqual(commission, (fees * Decimal("0.10")).quantize(Decimal("0.01")))
+
+
+class AuditUpgradeTests(BaseCase):
+    def test_removed_member_items_are_hidden(self):
+        from items.utils import visible_items
+
+        self.assertIn(self.paid_item, visible_items(self.bina))
+        Membership.objects.filter(user=self.ravi, community=self.comm).update(status="removed")
+        self.assertNotIn(self.paid_item, visible_items(self.bina))
+        self.assertIn(self.paid_item, visible_items(self.ravi))
+        self.assertIn(self.paid_item, visible_items(self.admin))
+
+    def test_owner_can_cancel_unpaid_approved_only(self):
+        req = self.make_request(self.paid_item)
+        services.approve(req)
+        services.cancel(req, by_owner=True)
+        req.refresh_from_db()
+        self.assertEqual(req.status, "cancelled")
+        paid = self.make_request(self.paid_item, 5, 6)
+        services.approve(paid)
+        services.pay(paid)
+        with self.assertRaises(services.BookingError):
+            services.cancel(paid, by_owner=True)
+
+    def test_available_checkbox_defaults(self):
+        self.client.login(username="bina", password="pw12345")
+        Item.objects.filter(pk=self.paid_item.pk).update(is_available=False)
+        self.assertNotContains(self.client.get(reverse("items:browse")), "Drill")
+        self.assertContains(self.client.get(reverse("items:browse"), {"q": ""}), "Drill")
+
+    def test_manager_complaint_update_and_unlink(self):
+        c = Complaint.objects.create(complainant=self.bina, subject="s", description="d", community=self.comm)
+        self.client.login(username="mgr", password="pw12345")
+        r = self.client.post(reverse("feedback:complaint_detail", args=[c.pk]), {"status": "in_review", "manager_note": "Looking"})
+        self.assertEqual(r.status_code, 302)
+        c.refresh_from_db()
+        self.assertEqual((c.status, c.manager_note), ("in_review", "Looking"))
+        self.client.post(reverse("dashboard:manager_item_unlink", args=[self.comm.pk, self.paid_item.pk]))
+        self.assertFalse(self.paid_item.communities.filter(pk=self.comm.pk).exists())
+
+    def test_manager_activity_includes_ex_members(self):
+        req = self.make_request(self.paid_item)
+        Membership.objects.filter(user=self.bina).update(status="removed")
+        self.client.login(username="mgr", password="pw12345")
+        r = self.client.get(reverse("dashboard:manager_community", args=[self.comm.pk]))
+        self.assertIn(req, list(r.context["activity"]))
+
+    def test_complaint_form_selectors_and_community_autolink(self):
+        req = self.make_request(self.paid_item)
+        self.client.login(username="bina", password="pw12345")
+        r = self.client.get(reverse("feedback:complaint_new"), {"request": req.pk})
+        self.assertEqual(r.context["form"].initial["community"], self.comm.pk)
+        r = self.client.post(reverse("feedback:complaint_new"), {
+            "category": "return", "subject": "x", "description": "y", "request": req.pk, "against_user": self.ravi.pk,
+        })
+        self.assertEqual(r.status_code, 302)
+        c = Complaint.objects.get(subject="x")
+        self.assertEqual((c.community, c.request, c.against_user, c.item), (self.comm, req, self.ravi, self.paid_item))
+        r = self.client.post(reverse("feedback:complaint_new"), {
+            "category": "user", "subject": "z", "description": "y", "against_user": self.bina.pk})
+        self.assertEqual(r.status_code, 200)
+
+    def test_admin_can_open_hidden_item_and_inactive_community(self):
+        Item.objects.filter(pk=self.paid_item.pk).update(is_hidden=True)
+        Community.objects.filter(pk=self.comm.pk).update(is_active=False)
+        self.client.login(username="boss", password="pw12345")
+        self.assertEqual(self.client.get(reverse("items:detail", args=[self.paid_item.pk])).status_code, 200)
+        self.assertEqual(self.client.get(reverse("communities:detail", args=[self.comm.pk])).status_code, 200)
+
+    def test_category_edit_delete_and_forfeit_card(self):
+        self.client.login(username="boss", password="pw12345")
+        self.client.post(reverse("dashboard:admin_category_edit", args=[self.cat.pk]), {"name": "Gear", "icon": "bi-tools"})
+        self.cat.refresh_from_db()
+        self.assertEqual(self.cat.name, "Gear")
+        self.client.post(reverse("dashboard:admin_category_delete", args=[self.cat.pk]))
+        self.assertTrue(Category.objects.filter(pk=self.cat.pk).exists())  # has items
+        empty = Category.objects.create(name="Empty")
+        self.client.post(reverse("dashboard:admin_category_delete", args=[empty.pk]))
+        self.assertFalse(Category.objects.filter(pk=empty.pk).exists())
+        self.assertIn("forfeits", self.client.get(reverse("dashboard:admin_transactions")).context)
+
+    def test_password_change_and_reset_pages(self):
+        self.client.login(username="bina", password="pw12345")
+        r = self.client.post(reverse("accounts:password_change"), {
+            "old_password": "pw12345", "new_password1": "Newpass#9876", "new_password2": "Newpass#9876"})
+        self.assertRedirects(r, reverse("accounts:password_change_done"))
+        self.client.logout()
+        self.assertEqual(self.client.get(reverse("accounts:password_reset")).status_code, 200)
